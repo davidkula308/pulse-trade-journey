@@ -1,14 +1,20 @@
-# Welcome to your Lovable project
+# Pulse Trade Journey
+
+https://pulsetradee.com 
+
+import this  website here using the same theme, same touches, and explore through the tabs to see every click and every touch of it. Every tab and everything. Then- I will later give you the implementation of the APKs that will be installed from the app and anything else that will require my input. For now, just clone it into this environment.
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://pulse-trade-journey.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1cf7bba4-8241-47a8-98d6-2d0b26395248).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +26,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
