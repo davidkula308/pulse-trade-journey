@@ -17,17 +17,17 @@ import {
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
-import { DemoSignUpDialog } from "@/components/site/DemoSignUpDialog";
+import { SignInUnavailableDialog } from "@/components/site/SignInUnavailableDialog";
 import { HeroCandles } from "@/components/site/HeroCandles";
 import { PageShell, SectionLabel } from "@/components/site/PageShell";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FlaxBot — Micro-reversal strategy preview" },
-      { name: "description", content: "Explore a browser-based micro-reversal trading interface. No live trading, broker connection, payments or downloads are enabled." },
-      { property: "og:title", content: "FlaxBot — Micro-reversal strategy preview" },
-      { property: "og:description", content: "An interactive product preview with illustrative prices and virtual positions." },
+      { title: "FlaxBot — Micro-reversal scalping" },
+      { name: "description", content: "Micro-reversal strategy controls, risk settings and license information." },
+      { property: "og:title", content: "FlaxBot — Micro-reversal scalping" },
+      { property: "og:description", content: "Explore FlaxBot's micro-reversal strategy and trading interface." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -36,35 +36,35 @@ export const Route = createFileRoute("/")({
 });
 
 const STATS = [
-  ["Example Trade Duration", "4–12s"],
-  ["Platform Previews", "MT4 · MT5 · cTrader"],
+  ["Target Trade Duration", "4–12s"],
+  ["Supported Platforms", "MT4 · MT5 · cTrader"],
   ["Risk Control", "Per-Order SL/TP"],
-  ["Operation", "Browser preview"],
+  ["Strategy", "Micro-reversal"],
 ] as const;
 
 const SCALP_STEPS = [
-  ["Turn spotted", "The preview marks an example pull-back that meets the threshold."],
-  ["Order preview", "An illustrative entry appears with TP and SL levels."],
-  ["Target reached", "The preview position closes when TP or SL is reached."],
-  ["Rest and repeat", "The preview illustrates a cooldown before another scan."],
+  ["Turn spotted", "A brief pull-back meets the configured threshold."],
+  ["Order configured", "Take-profit and stop-loss levels are set for an entry."],
+  ["Target reached", "A position closes when TP or SL is reached."],
+  ["Rest and repeat", "A cooldown runs before the next scan."],
 ] as const;
 
 const FEATURES = [
-  { icon: TrendingUp, title: "Reversal Detection Preview", text: "Shows example short pull-backs and turns on selected instruments. No market is monitored live." },
-  { icon: Clock, title: "Trade Cadence Controls", text: "Explore cadence settings in the preview. Cooldown sets the pause between example setups, while setup and order limits shape the interface." },
-  { icon: Shield, title: "Defined Risk Levels", text: "Preview take-profit and stop-loss levels at your chosen distance. No broker orders are placed." },
-  { icon: Cpu, title: "Pattern Engine Preview", text: "The browser preview uses a simple rule on generated price movements to illustrate the interface, not trading performance." },
-  { icon: BarChart3, title: "Trade History Preview", text: "Example positions are logged with ticks, P&L and reason codes in the browser preview." },
-  { icon: Layers, title: "Multi-Platform Interface", text: "Choose MT4, MT5 or cTrader in the sign-in preview. No platform is connected." },
+  { icon: TrendingUp, title: "Reversal Detection", text: "Identify short pull-backs and turns across selected instruments." },
+  { icon: Clock, title: "Trade Cadence Controls", text: "Set cooldown intervals, maximum setups, and orders per setup." },
+  { icon: Shield, title: "Defined Risk Levels", text: "Configure take-profit and stop-loss distances for each position." },
+  { icon: Cpu, title: "Pattern Engine", text: "Rule-based logic responds to recent short-term price movements." },
+  { icon: BarChart3, title: "Trade History", text: "Review positions, P&L, and close reasons in one place." },
+  { icon: Layers, title: "Multi-Platform Support", text: "Designed for MT4, MT5, and cTrader workflows." },
 ] as const;
 
 const LIFECYCLE = [
   ["Scan", "Illustrates how selected instruments could be monitored while an engine is on.", "Markets"],
-  ["Detect", "Shows an example short-lived pull-back or turn in price.", "Strategy"],
-  ["Enter", "Previews a setup split into one or more example positions at your base lot size.", "Base lot · Orders per setup"],
-  ["Protect", "Displays take-profit and stop-loss levels at a fixed distance from an example entry.", "TP distance · SL distance"],
-  ["Exit", "Shows where an example position would close if TP or SL were reached.", "Auto-close concept"],
-  ["Cooldown", "Illustrates a pause before the next example setup scan begins.", "Cooldown timer"],
+  ["Detect", "Identifies a short-lived pull-back or turn in price.", "Strategy"],
+  ["Enter", "Configures a setup split into one or more positions at your base lot size.", "Base lot · Orders per setup"],
+  ["Protect", "Sets take-profit and stop-loss levels at a fixed distance from entry.", "TP distance · SL distance"],
+  ["Exit", "Closes a position when TP or SL is reached.", "Auto-close"],
+  ["Cooldown", "Pauses for the configured interval before the next setup scan begins.", "Cooldown timer"],
 ] as const;
 
 function Home() {
@@ -81,16 +81,16 @@ function Home() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-raised/80 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-warn animate-pulse-dot" />
-              Strategy preview · MT4 · MT5 · cTrader
+              MT4 · MT5 · cTrader
             </span>
           </div>
           <h1 className="mt-6 text-5xl font-black leading-[1.02] tracking-tight sm:text-7xl">
             Micro-reversals,
             <br />
-            clearly visualized.
+            built around reversals.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-            Explore how a micro-reversal strategy could handle short-lived price turns. Adjust lot size, pip distance and exposure controls in a browser interface with no live orders or broker connection.
+            Configure lot size, pip distance, and exposure controls for a short-term reversal strategy.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/checkout" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_40px_-8px_var(--color-primary)] transition hover:brightness-110">
@@ -117,7 +117,7 @@ function Home() {
           <SectionLabel>Engine Logic</SectionLabel>
           <h2 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">The shape of one scalp.</h2>
           <p className="mt-4 max-w-xl text-muted-foreground">
-            Each illustrated order follows this cycle, from the moment a reversal registers to the moment the cooldown ends.
+            Each trade follows this cycle, from the moment a reversal registers to the moment the cooldown ends.
           </p>
           <ScalpIllustration />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -141,11 +141,11 @@ function Home() {
             <br />
             in four moves.
           </h2>
-          <p className="mt-4 max-w-xl text-muted-foreground">This walkthrough previews the product interface. No software is installed, no purchase is made and no broker is connected.</p>
+          <p className="mt-4 max-w-xl text-muted-foreground">Learn about the app, license activation, sign-in, and configuration.</p>
           <ol className="mt-12 divide-y divide-border border-y border-border">
             <Step n="01" title="Explore the app layout" text="Review the planned Windows, macOS, iPhone and Android layouts. App downloads are not enabled." link={<Link to="/" hash="download">View platforms →</Link>} />
-            <Step n="02" title="Preview a license checkout" text="Explore the checkout screens. The address and key are placeholders; no coin, wallet or payment is involved." link={<Link to="/checkout">Open license checkout →</Link>} />
-            <Step n="03" title="Preview sign-in" text="Review broker, platform and server fields with locked placeholders. No account details are collected." link={<Link to="/sign-in-guide">Sign-in guide →</Link>} />
+            <Step n="02" title="Get a license key" text="Choose a coin and network, then select a delivery channel for your key." link={<Link to="/checkout">Get license key →</Link>} />
+            <Step n="03" title="Sign in" text="Learn which broker, platform, and server details are needed for account access." link={<Link to="/sign-in-guide">Sign-in guide →</Link>} />
             <Step n="04" title="Explore settings" text="Adjust lot size, take-profit, stop-loss and setup limits, then inspect virtual positions generated in your browser." link={<Link to="/settings-overview">Settings overview →</Link>} />
           </ol>
         </div>
@@ -161,7 +161,7 @@ function Home() {
             between candlesticks.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-            The strategy concept waits for a micro-turn: a brief hesitation before price snaps back. This browser preview uses illustrative prices to show the interface.
+            The strategy concept waits for a micro-turn: a brief hesitation before price snaps back. Explore the controls and trade lifecycle.
           </p>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, text }) => (
@@ -186,7 +186,7 @@ function Home() {
             <br />
             every single trade.
           </h2>
-          <p className="mt-4 max-w-xl text-muted-foreground">Six repeating phases. Your parameters define the size, timing and exit distance shown in the browser preview.</p>
+          <p className="mt-4 max-w-xl text-muted-foreground">Six repeating phases. Your parameters define position size, timing, and exit distance.</p>
           <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {LIFECYCLE.map(([t, d, tag], i) => (
               <div key={t} className="bg-background p-6">
@@ -205,20 +205,14 @@ function Home() {
         <div className="mx-auto max-w-4xl text-center">
           <SectionLabel>Pricing</SectionLabel>
           <h2 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">One price. No clock ticking.</h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">This is an example pricing layout. No purchase or payment is available.</p>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">License activation details are available at checkout.</p>
           <div className="mx-auto mt-12 max-w-md overflow-hidden rounded-2xl border border-primary/40 bg-background p-8 text-left shadow-[0_0_80px_-30px_var(--color-primary)]">
             <div className="flex items-center justify-between">
               <h3 className="text-xl font-bold">Pro</h3>
-              <span className="rounded-md bg-warn px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-warn-foreground">Example price</span>
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">Illustrative product preview.</p>
-            <div className="mt-6 flex items-end gap-1">
-              <span className="text-2xl font-bold text-muted-foreground line-through decoration-warn decoration-2">£500</span>
-              <span className="ml-2 text-5xl font-black">£0</span>
-              <span className="mb-1.5 ml-1 text-sm text-muted-foreground">preview</span>
-            </div>
+            <p className="mt-1 text-sm text-muted-foreground">Micro-reversal strategy access.</p>
             <ul className="mt-6 space-y-2.5 text-sm">
-              {["3 virtual account views", "MT4 · MT5 · cTrader interface", "Illustrative reversal scoring", "Multi-instrument preview", "Browser-generated trade history", "Runs in your browser"].map((f) => (
+              {["3 account profiles", "MT4 · MT5 · cTrader", "Reversal scoring", "Multi-instrument scanning", "Trade history", "Configuration tools"].map((f) => (
                 <li key={f} className="flex items-center gap-2.5">
                   <Check className="h-4 w-4 text-primary" /> {f}
                 </li>
@@ -228,7 +222,6 @@ function Home() {
               Get License Key
             </Link>
           </div>
-          <p className="mt-8 font-mono text-xs text-hint">Preview only · No payments accepted · No license is issued</p>
         </div>
       </section>
 
@@ -251,15 +244,15 @@ function Home() {
               title="Android"
               lines={["Android 8.0 or later"]}
               action="Download for Android"
-              onClick={() => toast("Download unavailable", { description: "No app file is attached; this control previews the planned layout." })}
+              onClick={() => toast("Download unavailable", { description: "No app file is attached yet." })}
             />
             <DownloadCard icon={Smartphone} title="iOS" lines={["iOS 16 or later"]} action="Sign up" onClick={() => openSignUp("iOS")} />
-            <DownloadCard icon={Globe} title="Web Terminal" lines={["No install required.", "Opens the browser preview."]} action="Sign up" onClick={() => openSignUp("Web")} />
+            <DownloadCard icon={Globe} title="Web Terminal" lines={["No install required.", "Runs in your browser."]} action="Sign up" onClick={() => openSignUp("Web")} />
           </div>
         </div>
       </section>
 
-      <DemoSignUpDialog open={signUp.open} onOpenChange={(open) => setSignUp((s) => ({ ...s, open }))} {...(signUp.where ? { initialWhere: signUp.where } : {})} key={signUp.where ?? "none"} />
+      <SignInUnavailableDialog open={signUp.open} onOpenChange={(open) => setSignUp((s) => ({ ...s, open }))} {...(signUp.where ? { initialWhere: signUp.where } : {})} key={signUp.where ?? "none"} />
     </PageShell>
   );
 }

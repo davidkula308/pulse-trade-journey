@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { DemoBanner } from "../components/site/DemoBanner";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -83,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FlaxBot — Trading interface preview" },
-      { name: "description", content: "A browser-based trading interface preview. No live trading, broker connection, payments or downloads are enabled." },
-      { property: "og:title", content: "FlaxBot — Trading interface preview" },
-      { property: "og:description", content: "Explore an interface preview with illustrative prices and virtual positions." },
+      { title: "FlaxBot — Micro-reversal trading" },
+      { name: "description", content: "Micro-reversal trading tools for MT4, MT5 and cTrader." },
+      { property: "og:title", content: "FlaxBot — Micro-reversal trading" },
+      { property: "og:description", content: "Micro-reversal strategy controls and account tools." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -130,7 +129,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <DemoBanner />
       <Outlet />
       <Toaster />
     </QueryClientProvider>

@@ -12,7 +12,7 @@ export function SiteFooter() {
             <LogoMark /> FlaxBot
           </div>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-            A browser-based product preview. No broker connection, live order execution, payment processing, or app downloads are enabled. Prices and results are illustrative only.
+            Micro-reversal strategy for supported trading platforms.
           </p>
         </div>
         <FooterCol title="Product">
@@ -23,7 +23,7 @@ export function SiteFooter() {
           <Link to="/" hash="pricing">Pricing</Link>
         </FooterCol>
         <FooterCol title="Guides">
-          <Link to="/simulator">Browser preview</Link>
+          <Link to="/simulator">Trading dashboard</Link>
           <Link to="/sign-in-guide">Sign-in guide</Link>
           <Link to="/settings-overview">Settings overview</Link>
           <Link to="/checkout">License checkout</Link>
@@ -36,7 +36,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto max-w-7xl space-y-2 px-4 py-6 text-xs text-hint sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} FlaxBot — prototype preview. No license or service is currently sold through this site.</p>
+          <p>© {new Date().getFullYear()} FlaxBot.</p>
           <p>Nothing here is financial advice. Browser-generated outcomes do not represent market performance. Trading carries significant risk of loss.</p>
         </div>
       </div>

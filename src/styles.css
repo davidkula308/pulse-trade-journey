@@ -174,24 +174,9 @@
   background-size: 48px 48px;
 }
 
-@utility prototype-stripes {
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--warn) 0 14px,
-    oklch(0.72 0.15 75) 14px 28px
-  );
-}
-
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.3; }
-}
-@utility animate-ticker {
-  animation: ticker 45s linear infinite;
 }
 @utility animate-pulse-dot {
   animation: pulse-dot 1.6s ease-in-out infinite;

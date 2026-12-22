@@ -23,10 +23,10 @@ import {
 export const Route = createFileRoute("/simulator")({
   head: () => ({
     meta: [
-      { title: "Browser preview — FlaxBot" },
-      { name: "description", content: "Explore a browser-based scalping interface with generated prices and a virtual balance. No trades are placed and no broker is connected." },
-      { property: "og:title", content: "FlaxBot — Browser preview" },
-      { property: "og:description", content: "A virtual-balance interface preview using generated price movements." },
+      { title: "Trading dashboard — FlaxBot" },
+      { name: "description", content: "Virtual trading dashboard. Price movements and positions are generated in this browser; no broker is connected and no live orders are placed." },
+      { property: "og:title", content: "FlaxBot — Trading dashboard" },
+      { property: "og:description", content: "Virtual balance and generated price movements." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -88,7 +88,7 @@ function SimulatorPage() {
   const restart = () => {
     setSim(createState());
     setStatus("off");
-    toast("Preview reset", { description: "Virtual balance and history cleared." });
+    toast("Dashboard reset", { description: "Virtual balance and history cleared." });
   };
 
   const save = () => {
@@ -105,7 +105,7 @@ function SimulatorPage() {
     setSettings(clean);
     setDraft(clean);
     window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(clean));
-    toast.success("Configuration saved", { description: "The browser preview uses the new values straight away." });
+    toast.success("Configuration saved", { description: "The dashboard uses the new values straight away." });
   };
 
   const exportCsv = () => {
@@ -117,11 +117,11 @@ function SimulatorPage() {
       "id,setup,symbol,side,lot,entry,exit,tp,sl,opened_tick,closed_tick,pnl,reason",
       ...sim.closed.map((t) => [t.id, t.setupId, t.symbol, t.side, t.lot, t.entry, t.exit, t.tp, t.sl, t.openedAt, t.closedAt, t.pnl, t.reason].join(",")),
     ];
-    const blob = new Blob([`# PREVIEW DATA - generated in browser; not broker trades\n${rows.join("\n")}`], { type: "text/csv" });
+    const blob = new Blob([`# VIRTUAL DATA GENERATED IN BROWSER; NOT BROKER TRADES\n${rows.join("\n")}`], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "flaxbot-preview-history.csv";
+    a.download = "flaxbot-history.csv";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -133,9 +133,9 @@ function SimulatorPage() {
       <div className="border-b border-warn/40 bg-warn/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-1.5 rounded-md bg-warn px-2 py-0.5 font-mono text-xs font-bold uppercase text-warn-foreground">
-              <Info className="h-3.5 w-3.5" /> Prototype mode
+              <Info className="h-3.5 w-3.5" />
           </span>
-          <span className="text-foreground">Virtual balance · generated prices · no broker connection or live orders.</span>
+          <span className="text-foreground">Virtual balance and generated prices. This page does not connect to a broker or place live orders.</span>
         </div>
       </div>
 
@@ -145,7 +145,7 @@ function SimulatorPage() {
           <div className="flex items-center gap-3">
             <span className={`h-2.5 w-2.5 rounded-full ${status === "on" ? "bg-up animate-pulse-dot" : status === "paused" ? "bg-warn" : "bg-hint"}`} />
             <div>
-              <div className="text-xs text-muted-foreground">Engine preview</div>
+              <div className="text-xs text-muted-foreground">Engine status</div>
               <div className="font-bold capitalize" data-testid="engine-status">{status === "on" ? "Running" : status === "paused" ? "Paused" : "Off"}</div>
             </div>
           </div>
@@ -195,7 +195,7 @@ function SimulatorPage() {
             {/* Open positions */}
             <Panel title={`Open positions (${sim.positions.length})`}>
               {sim.positions.length === 0 ? (
-                <Empty text={status === "on" ? "Scanning for an example setup…" : "Turn on the preview to view generated positions."} />
+                <Empty text={status === "on" ? "Scanning generated prices for a setup…" : "Turn on the engine to view generated positions."} />
               ) : (
                 <Table head={["#", "Symbol", "Side", "Lot", "Entry", "TP", "SL", "P&L"]}>
                   {sim.positions.map((p) => {

@@ -6,7 +6,6 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 
 import { LogoMark } from "./Logo";
 import { ThemeSwitch } from "./ThemeSwitch";
-import { Ticker } from "./Ticker";
 
 const NAV = [
   { label: "How It Works", hash: "how" },
@@ -67,7 +66,6 @@ export function SiteHeader() {
           </SheetContent>
         </Sheet>
       </div>
-      <Ticker />
     </header>
   );
 }
