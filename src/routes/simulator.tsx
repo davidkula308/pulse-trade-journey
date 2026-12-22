@@ -23,9 +23,9 @@ import {
 export const Route = createFileRoute("/simulator")({
   head: () => ({
     meta: [
-      { title: "Trading dashboard — FlaxBot" },
+      { title: "Trading dashboard — FluxBot" },
       { name: "description", content: "Virtual trading dashboard. Price movements and positions are generated in this browser; no broker is connected and no live orders are placed." },
-      { property: "og:title", content: "FlaxBot — Trading dashboard" },
+      { property: "og:title", content: "FluxBot — Trading dashboard" },
       { property: "og:description", content: "Virtual balance and generated price movements." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -121,7 +121,7 @@ function SimulatorPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "flaxbot-history.csv";
+    a.download = "fluxbot-history.csv";
     document.body.appendChild(a);
     a.click();
     a.remove();

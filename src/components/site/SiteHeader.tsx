@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 
 import { LogoMark } from "./Logo";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { Ticker } from "./Ticker";
 
 const NAV = [
   { label: "How It Works", hash: "how" },
@@ -21,7 +22,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2 font-bold tracking-tight">
           <LogoMark />
-          <span>FlaxBot</span>
+          <span>FluxBot</span>
         </Link>
         <nav className="mx-auto hidden items-center gap-7 text-sm text-muted-foreground lg:flex" aria-label="Main">
           {NAV.map((n) => (
@@ -45,7 +46,7 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right" className="w-72 border-border bg-raised">
             <SheetTitle className="flex items-center gap-2">
-              FlaxBot
+              FluxBot
             </SheetTitle>
             <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile">
               {NAV.map((n) => (
@@ -66,6 +67,7 @@ export function SiteHeader() {
           </SheetContent>
         </Sheet>
       </div>
+      <Ticker />
     </header>
   );
 }

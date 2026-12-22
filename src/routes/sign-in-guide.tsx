@@ -5,9 +5,9 @@ import { GuidePage } from "@/components/site/GuidePage";
 export const Route = createFileRoute("/sign-in-guide")({
   head: () => ({
     meta: [
-      { title: "Sign-in guide — FlaxBot" },
+      { title: "Sign-in guide — FluxBot" },
       { name: "description", content: "Broker sign-in is unavailable because no broker connection is configured." },
-      { property: "og:title", content: "FlaxBot — Sign-in guide" },
+      { property: "og:title", content: "FluxBot — Sign-in guide" },
       { property: "og:description", content: "Broker sign-in is not currently connected." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

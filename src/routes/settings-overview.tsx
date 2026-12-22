@@ -6,9 +6,9 @@ import { GuidePage } from "@/components/site/GuidePage";
 export const Route = createFileRoute("/settings-overview")({
   head: () => ({
     meta: [
-      { title: "Settings overview — FlaxBot" },
+      { title: "Settings overview — FluxBot" },
       { name: "description", content: "What each control and setting in the trading dashboard does." },
-      { property: "og:title", content: "FlaxBot — Settings overview" },
+      { property: "og:title", content: "FluxBot — Settings overview" },
       { property: "og:description", content: "How to configure the trading dashboard." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

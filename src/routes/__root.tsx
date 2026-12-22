@@ -82,9 +82,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FlaxBot — Micro-reversal trading" },
+      { title: "FluxBot — Micro-reversal trading" },
       { name: "description", content: "Micro-reversal trading tools for MT4, MT5 and cTrader." },
-      { property: "og:title", content: "FlaxBot — Micro-reversal trading" },
+      { property: "og:title", content: "FluxBot — Micro-reversal trading" },
       { property: "og:description", content: "Micro-reversal strategy controls and account tools." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

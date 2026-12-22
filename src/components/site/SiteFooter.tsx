@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[2fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <div className="flex items-center gap-2 font-bold">
-            <LogoMark /> FlaxBot
+            <LogoMark /> FluxBot
           </div>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
             Micro-reversal strategy for supported trading platforms.
@@ -36,7 +36,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto max-w-7xl space-y-2 px-4 py-6 text-xs text-hint sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} FlaxBot.</p>
+          <p>© {new Date().getFullYear()} FluxBot.</p>
           <p>Nothing here is financial advice. Browser-generated outcomes do not represent market performance. Trading carries significant risk of loss.</p>
         </div>
       </div>

@@ -24,10 +24,10 @@ import { PageShell, SectionLabel } from "@/components/site/PageShell";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FlaxBot — Micro-reversal scalping" },
+      { title: "FluxBot — Micro-reversal scalping" },
       { name: "description", content: "Micro-reversal strategy controls, risk settings and license information." },
-      { property: "og:title", content: "FlaxBot — Micro-reversal scalping" },
-      { property: "og:description", content: "Explore FlaxBot's micro-reversal strategy and trading interface." },
+      { property: "og:title", content: "FluxBot — Micro-reversal scalping" },
+      { property: "og:description", content: "Explore FluxBot's micro-reversal strategy and trading interface." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

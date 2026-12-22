@@ -5,9 +5,9 @@ import { GuidePage } from "@/components/site/GuidePage";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms, risk & privacy — FlaxBot" },
-      { name: "description", content: "Read the FlaxBot terms, risk disclaimer and privacy notes." },
-      { property: "og:title", content: "FlaxBot — Terms and privacy" },
+      { title: "Terms, risk & privacy — FluxBot" },
+      { name: "description", content: "Read the FluxBot terms, risk disclaimer and privacy notes." },
+      { property: "og:title", content: "FluxBot — Terms and privacy" },
       { property: "og:description", content: "Terms, risk disclaimer and privacy information." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

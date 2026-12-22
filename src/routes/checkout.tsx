@@ -9,10 +9,10 @@ import { PageShell } from "@/components/site/PageShell";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Get license key — FlaxBot" },
+      { title: "Get license key — FluxBot" },
       { name: "description", content: "Choose a payment method and key delivery channel." },
-      { property: "og:title", content: "FlaxBot — Get license key" },
-      { property: "og:description", content: "FlaxBot license key checkout." },
+      { property: "og:title", content: "FluxBot — Get license key" },
+      { property: "og:description", content: "FluxBot license key checkout." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -71,7 +71,7 @@ function Checkout() {
           </h1>
 
           <div className="mt-6 flex items-center justify-between rounded-xl border border-border bg-raised px-4 py-4">
-            <span className="text-sm font-medium">Order summary · FlaxBot license</span>
+            <span className="text-sm font-medium">Order summary · FluxBot license</span>
             <span className="text-xl font-black">£500</span>
           </div>
 
