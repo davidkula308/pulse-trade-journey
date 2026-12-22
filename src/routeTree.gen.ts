@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as SettingsOverviewRouteImport } from './routes/settings-overview'
+import { Route as SignInGuideRouteImport } from './routes/sign-in-guide'
+import { Route as SimulatorRouteImport } from './routes/simulator'
+import { Route as TermsRouteImport } from './routes/terms'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsOverviewRoute = SettingsOverviewRouteImport.update({
+  id: '/settings-overview',
+  path: '/settings-overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInGuideRoute = SignInGuideRouteImport.update({
+  id: '/sign-in-guide',
+  path: '/sign-in-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimulatorRoute = SimulatorRouteImport.update({
+  id: '/simulator',
+  path: '/simulator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checkout': typeof CheckoutRoute
+  '/settings-overview': typeof SettingsOverviewRoute
+  '/sign-in-guide': typeof SignInGuideRoute
+  '/simulator': typeof SimulatorRoute
+  '/terms': typeof TermsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checkout': typeof CheckoutRoute
+  '/settings-overview': typeof SettingsOverviewRoute
+  '/sign-in-guide': typeof SignInGuideRoute
+  '/simulator': typeof SimulatorRoute
+  '/terms': typeof TermsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checkout': typeof CheckoutRoute
+  '/settings-overview': typeof SettingsOverviewRoute
+  '/sign-in-guide': typeof SignInGuideRoute
+  '/simulator': typeof SimulatorRoute
+  '/terms': typeof TermsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/checkout'
+    | '/settings-overview'
+    | '/sign-in-guide'
+    | '/simulator'
+    | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/checkout'
+    | '/settings-overview'
+    | '/sign-in-guide'
+    | '/simulator'
+    | '/terms'
+  id:
+    | '__root__'
+    | '/'
+    | '/checkout'
+    | '/settings-overview'
+    | '/sign-in-guide'
+    | '/simulator'
+    | '/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CheckoutRoute: typeof CheckoutRoute
+  SettingsOverviewRoute: typeof SettingsOverviewRoute
+  SignInGuideRoute: typeof SignInGuideRoute
+  SimulatorRoute: typeof SimulatorRoute
+  TermsRoute: typeof TermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings-overview': {
+      id: '/settings-overview'
+      path: '/settings-overview'
+      fullPath: '/settings-overview'
+      preLoaderRoute: typeof SettingsOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in-guide': {
+      id: '/sign-in-guide'
+      path: '/sign-in-guide'
+      fullPath: '/sign-in-guide'
+      preLoaderRoute: typeof SignInGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulator': {
+      id: '/simulator'
+      path: '/simulator'
+      fullPath: '/simulator'
+      preLoaderRoute: typeof SimulatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CheckoutRoute: CheckoutRoute,
+  SettingsOverviewRoute: SettingsOverviewRoute,
+  SignInGuideRoute: SignInGuideRoute,
+  SimulatorRoute: SimulatorRoute,
+  TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

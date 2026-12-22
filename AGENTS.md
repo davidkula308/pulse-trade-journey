@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- The simulator engine lives in pure functions in src/lib/sim-engine.ts with injected randomness, so its rules stay unit-testable (src/test/sim-engine.test.ts).
+- All trading, prices and keys are client-side simulation; there is no backend, so nothing real can be collected or charged.
