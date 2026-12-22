@@ -210,11 +210,11 @@
   50% { opacity: 0.3; }
 }
 @utility animate-ticker {
-  animation: ticker 60s linear infinite;
+  animation: ticker 45s linear infinite;
 }
 @utility animate-pulse-dot {
   animation: pulse-dot 1.6s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .animate-ticker, .animate-pulse-dot { animation: none; }
+  .animate-pulse-dot { animation: none; }
 }

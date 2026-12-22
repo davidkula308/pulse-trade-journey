@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[2fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <div className="flex items-center gap-2 font-bold">
-            <LogoMark /> Scalper Sim <DemoPill />
+            <LogoMark /> FlaxBot <DemoPill />
           </div>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
             A design demo of a micro-reversal scalping product. The engine, prices and results on this site are simulated in your browser and connect to nothing.
@@ -36,7 +36,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto max-w-7xl space-y-2 px-4 py-6 text-xs text-hint sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} Scalper Sim — demonstration site only. Not a real product or service.</p>
+          <p>© {new Date().getFullYear()} FlaxBot — demonstration site only. Not a real product or service.</p>
           <p>Nothing here is financial advice. Simulated results do not represent real trading. Real trading carries significant risk of loss.</p>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import {
-  Activity,
   ArrowRight,
+  KeyRound,
   BarChart3,
   Check,
   Clock,
@@ -25,9 +25,9 @@ import { PageShell, SectionLabel } from "@/components/site/PageShell";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Scalper Sim — Micro-reversal scalping, simulated (demo)" },
+      { title: "FlaxBot — Micro-reversal scalping, simulated (demo)" },
       { name: "description", content: "Demo site for an automated micro-reversal scalping engine. Try the browser simulator — no real trading, payments or downloads." },
-      { property: "og:title", content: "Scalper Sim — Micro-reversal scalping, simulated" },
+      { property: "og:title", content: "FlaxBot — Micro-reversal scalping, simulated" },
       { property: "og:description", content: "A demo product site with a live browser simulator. Nothing here is real trading." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -94,11 +94,11 @@ function Home() {
             fully automated.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-            The engine scans for short-lived price turns every few seconds. Set your lot size, pip distance and exposure cap — then watch it handle every entry and exit in the browser simulator.
+            The engine scans for short-lived price trends every few seconds. Set your lot size, pip distance, and exposure cap. It handles every entry and exit without you watching a chart.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/simulator" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_40px_-8px_var(--color-primary)] transition hover:brightness-110">
-              <Activity className="h-4 w-4" /> Launch Simulator <ArrowRight className="h-4 w-4" />
+            <Link to="/checkout" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_40px_-8px_var(--color-primary)] transition hover:brightness-110">
+              <KeyRound className="h-4 w-4" /> Get License / Access Key <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/" hash="download" className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-semibold text-primary transition hover:bg-accent">
               <Download className="h-4 w-4" /> Download App
@@ -243,10 +243,10 @@ function Home() {
           <h2 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
             Every platform.
             <br />
-            Nothing to install in the demo.
+            Pick your device.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            App downloads are disabled on this demo site. Use the web simulator on any device instead.
+            Choose your platform. In this demo no app files are attached; the buttons show the layout only.
           </p>
           <div className="mt-12 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
             <DownloadCard icon={Monitor} title="Windows & macOS" lines={["Windows 10 (64-bit) or later", "macOS 12 Monterey or later"]} action="Sign up" onClick={() => openSignUp("Windows")} />
@@ -255,8 +255,7 @@ function Home() {
               title="Android"
               lines={["Android 8.0 or later"]}
               action="Download for Android"
-              disabled
-              onClick={() => toast("Downloads are disabled in this demo", { description: "No app files are offered here. Try the web simulator instead." })}
+              onClick={() => toast("Demo download", { description: "This is a demo site, so no app file is attached. The button is here so you can see the layout." })}
             />
             <DownloadCard icon={Smartphone} title="iOS" lines={["iOS 16 or later"]} action="Sign up" onClick={() => openSignUp("iOS")} />
             <DownloadCard icon={Globe} title="Web Terminal" lines={["No install required.", "Runs the simulator in your browser."]} action="Sign up" onClick={() => openSignUp("Web")} />

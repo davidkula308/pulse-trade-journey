@@ -1,9 +1,11 @@
+import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { TICKER_SEED, formatPrice, type TickerItem } from "@/lib/market";
 
 export function Ticker() {
   const [items, setItems] = useState<TickerItem[]>(TICKER_SEED);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -24,7 +26,7 @@ export function Ticker() {
         <span className="h-1.5 w-1.5 rounded-full bg-warn animate-pulse-dot" />
         Simulated prices
       </span>
-      <div className="flex w-max animate-ticker gap-8 whitespace-nowrap pl-6" aria-hidden="true">
+      <div className="flex w-max animate-ticker gap-8 whitespace-nowrap pl-6" style={{ animationPlayState: paused ? "paused" : "running" }} aria-hidden="true">
         {row.map((it, i) => (
           <span key={`${it.symbol}-${i}`} className="flex items-center gap-2">
             <span className="text-muted-foreground">{it.symbol}</span>
@@ -36,6 +38,14 @@ export function Ticker() {
           </span>
         ))}
       </div>
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        aria-label={paused ? "Resume scrolling prices" : "Pause scrolling prices"}
+        className="absolute right-0 z-10 flex h-full items-center border-l border-border bg-background px-3 text-muted-foreground hover:text-foreground"
+      >
+        {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+      </button>
     </div>
   );
 }

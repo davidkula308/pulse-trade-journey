@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 export type Theme = "night" | "daylight";
-const KEY = "scalper-sim-theme";
+const KEY = "flaxbot-theme";
 
 export function useTheme() {
   const [theme, setThemeState] = useState<Theme>("night");

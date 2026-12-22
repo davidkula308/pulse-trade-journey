@@ -5,9 +5,9 @@ import { GuidePage } from "@/components/site/GuidePage";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Demo terms, risk & privacy — Scalper Sim" },
-      { name: "description", content: "Scalper Sim is a demonstration site. Read the demo terms, risk disclaimer and privacy notes." },
-      { property: "og:title", content: "Scalper Sim — Demo terms" },
+      { title: "Demo terms, risk & privacy — FlaxBot" },
+      { name: "description", content: "FlaxBot is a demonstration site. Read the demo terms, risk disclaimer and privacy notes." },
+      { property: "og:title", content: "FlaxBot — Demo terms" },
       { property: "og:description", content: "This site is a demo. No product is sold and no data is collected." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -22,7 +22,7 @@ function Terms() {
       <div className="space-y-10 text-muted-foreground [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-foreground [&_p]:mt-3">
         <section id="terms" className="scroll-mt-28">
           <h2>This is a demo</h2>
-          <p>Scalper Sim is a demonstration website. It does not sell software, licences or access keys, and it does not take payments of any kind.</p>
+          <p>FlaxBot is a demonstration website. It does not sell software, licences or access keys, and it does not take payments of any kind.</p>
           <p>The “engine” is a short script running in your browser on random-walk prices. It never connects to a broker, exchange or trading account.</p>
         </section>
         <section id="risk" className="scroll-mt-28">

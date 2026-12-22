@@ -22,7 +22,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2 font-bold tracking-tight">
           <LogoMark />
-          <span>Scalper Sim</span>
+          <span>FlaxBot</span>
           <DemoPill />
         </Link>
         <nav className="mx-auto hidden items-center gap-7 text-sm text-muted-foreground lg:flex" aria-label="Main">
@@ -37,8 +37,8 @@ export function SiteHeader() {
           <Link to="/" hash="download" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
             Free Download
           </Link>
-          <Link to="/simulator" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:brightness-110">
-            Open Simulator
+          <Link to="/checkout" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:brightness-110">
+            Get License / Access Key
           </Link>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
@@ -47,7 +47,7 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right" className="w-72 border-border bg-raised">
             <SheetTitle className="flex items-center gap-2">
-              Scalper Sim <DemoPill />
+              FlaxBot <DemoPill />
             </SheetTitle>
             <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile">
               {NAV.map((n) => (
@@ -58,8 +58,8 @@ export function SiteHeader() {
               <Link to="/" hash="download" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-muted-foreground hover:bg-accent hover:text-foreground">
                 Free Download
               </Link>
-              <Link to="/simulator" onClick={() => setOpen(false)} className="mt-3 rounded-lg bg-primary px-3 py-2.5 text-center font-semibold text-primary-foreground">
-                Open Simulator
+              <Link to="/checkout" onClick={() => setOpen(false)} className="mt-3 rounded-lg bg-primary px-3 py-2.5 text-center font-semibold text-primary-foreground">
+                Get License / Access Key
               </Link>
             </nav>
             <div className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">

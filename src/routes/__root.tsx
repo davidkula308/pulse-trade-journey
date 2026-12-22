@@ -83,9 +83,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Scalper Sim — Demo trading simulator" },
+      { title: "FlaxBot — Demo trading simulator" },
       { name: "description", content: "A demo site with a simulated scalping engine. No real trading, payments or downloads." },
-      { property: "og:title", content: "Scalper Sim — Demo trading simulator" },
+      { property: "og:title", content: "FlaxBot — Demo trading simulator" },
       { property: "og:description", content: "A demo site with a simulated scalping engine. No real trading, payments or downloads." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

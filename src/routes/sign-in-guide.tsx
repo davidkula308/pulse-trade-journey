@@ -5,9 +5,9 @@ import { GuidePage } from "@/components/site/GuidePage";
 export const Route = createFileRoute("/sign-in-guide")({
   head: () => ({
     meta: [
-      { title: "Sign-in guide — Scalper Sim demo" },
+      { title: "Sign-in guide — FlaxBot demo" },
       { name: "description", content: "How the demo sign-in works, step by step. Fields are locked and no real details are collected." },
-      { property: "og:title", content: "Scalper Sim — Sign-in guide" },
+      { property: "og:title", content: "FlaxBot — Sign-in guide" },
       { property: "og:description", content: "Step-by-step walkthrough of the locked demo sign-in." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

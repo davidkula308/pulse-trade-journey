@@ -6,9 +6,9 @@ import { GuidePage } from "@/components/site/GuidePage";
 export const Route = createFileRoute("/settings-overview")({
   head: () => ({
     meta: [
-      { title: "Settings overview — Scalper Sim demo" },
+      { title: "Settings overview — FlaxBot demo" },
       { name: "description", content: "What each control and setting in the demo simulator does." },
-      { property: "og:title", content: "Scalper Sim — Settings overview" },
+      { property: "og:title", content: "FlaxBot — Settings overview" },
       { property: "og:description", content: "How to configure the simulated engine." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

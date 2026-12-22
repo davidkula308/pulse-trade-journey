@@ -23,9 +23,9 @@ import {
 export const Route = createFileRoute("/simulator")({
   head: () => ({
     meta: [
-      { title: "Simulator — Scalper Sim (demo, virtual money)" },
+      { title: "Simulator — FlaxBot (demo, virtual money)" },
       { name: "description", content: "Run the demo scalping engine on simulated prices with a virtual balance. Nothing is traded and no broker is connected." },
-      { property: "og:title", content: "Scalper Sim — Browser simulator" },
+      { property: "og:title", content: "FlaxBot — Browser simulator" },
       { property: "og:description", content: "A virtual-money scalping simulator running on random-walk prices." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/simulator")({
   component: SimulatorPage,
 });
 
-const SETTINGS_KEY = "scalper-sim-settings";
+const SETTINGS_KEY = "flaxbot-settings";
 const SPEEDS = [1, 2, 4] as const;
 
 const money = (n: number) => `${n < 0 ? "−" : ""}$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -121,7 +121,7 @@ function SimulatorPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "scalper-sim-demo-history.csv";
+    a.download = "flaxbot-demo-history.csv";
     document.body.appendChild(a);
     a.click();
     a.remove();
