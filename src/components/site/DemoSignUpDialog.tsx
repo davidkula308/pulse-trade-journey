@@ -6,16 +6,13 @@ import { Lock, MonitorPlay } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-import { DemoPill } from "./Logo";
-
 const PLATFORMS = ["MetaTrader 4", "MetaTrader 5", "cTrader"] as const;
 const WHERE = ["Windows", "Android", "iOS", "macOS", "Web"] as const;
 
 type Props = { open: boolean; onOpenChange: (open: boolean) => void; initialWhere?: string };
 
 /**
- * Demo sign-in. It never accepts real broker details: the account fields are locked
- * to placeholder values and the button simply opens the browser simulator.
+ * Preview sign-in. Account fields are locked placeholders and the button opens the browser preview.
  */
 export function DemoSignUpDialog({ open, onOpenChange, initialWhere }: Props) {
   const navigate = useNavigate();
@@ -27,17 +24,17 @@ export function DemoSignUpDialog({ open, onOpenChange, initialWhere }: Props) {
       <DialogContent className="max-w-md border-border bg-raised sm:rounded-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            Sign up <DemoPill />
+            Sign in
           </DialogTitle>
           <DialogDescription>
-            This is a simulated sign-in. No broker connection is made and no details are collected.
+            This sign-in preview does not connect to a broker or collect account details.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
           <Field label="Broker">
             <div className="flex h-10 items-center rounded-lg border border-input bg-background px-3 text-sm text-muted-foreground">
-              Demo Broker Ltd (simulated)
+              Preview Broker (not connected)
             </div>
           </Field>
           <Field label="Platform">
@@ -70,12 +67,12 @@ export function DemoSignUpDialog({ open, onOpenChange, initialWhere }: Props) {
             </div>
           </Field>
           <div className="grid grid-cols-2 gap-3">
-            <LockedField label="Account ID" value="DEMO-000000" />
-            <LockedField label="Server" value="Demo-Sim-01" />
+            <LockedField label="Account ID" value="PREVIEW-000000" />
+            <LockedField label="Server" value="Preview-01" />
           </div>
-          <LockedField label="Access code" value="SIM-DEMO-KEY" />
+          <LockedField label="Access code" value="PREVIEW-KEY" />
           <p className="rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-foreground">
-            Fields are locked in this demo. Never type real account numbers, passwords or access codes into a site you don't fully trust.
+            These fields are locked placeholders. Never type account numbers, passwords or access codes into a site you don't fully trust.
           </p>
         </div>
 
@@ -87,7 +84,7 @@ export function DemoSignUpDialog({ open, onOpenChange, initialWhere }: Props) {
           }}
           className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary font-semibold text-primary-foreground transition hover:brightness-110"
         >
-          <MonitorPlay className="h-4 w-4" /> Enter simulator ({platform} · {where})
+          <MonitorPlay className="h-4 w-4" /> Enter preview ({platform} · {where})
         </button>
       </DialogContent>
     </Dialog>

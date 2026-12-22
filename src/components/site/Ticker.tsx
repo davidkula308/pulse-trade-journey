@@ -24,7 +24,7 @@ export function Ticker() {
     <div className="relative flex h-9 items-center overflow-hidden border-b border-border bg-background/80 font-mono text-[11px]">
       <span className="z-10 flex h-full shrink-0 items-center gap-1.5 border-r border-border bg-background px-3 font-bold uppercase tracking-wider text-warn">
         <span className="h-1.5 w-1.5 rounded-full bg-warn animate-pulse-dot" />
-        Simulated prices
+        Illustrative prices
       </span>
       <div className="flex w-max animate-ticker gap-8 whitespace-nowrap pl-6" style={{ animationPlayState: paused ? "paused" : "running" }} aria-hidden="true">
         {row.map((it, i) => (

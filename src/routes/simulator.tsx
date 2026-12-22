@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, FlaskConical, Pause, Play, Power, RotateCcw } from "lucide-react";
+import { Download, Info, Pause, Play, Power, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -23,10 +23,10 @@ import {
 export const Route = createFileRoute("/simulator")({
   head: () => ({
     meta: [
-      { title: "Simulator — FlaxBot (demo, virtual money)" },
-      { name: "description", content: "Run the demo scalping engine on simulated prices with a virtual balance. Nothing is traded and no broker is connected." },
-      { property: "og:title", content: "FlaxBot — Browser simulator" },
-      { property: "og:description", content: "A virtual-money scalping simulator running on random-walk prices." },
+      { title: "Browser preview — FlaxBot" },
+      { name: "description", content: "Explore a browser-based scalping interface with generated prices and a virtual balance. No trades are placed and no broker is connected." },
+      { property: "og:title", content: "FlaxBot — Browser preview" },
+      { property: "og:description", content: "A virtual-balance interface preview using generated price movements." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -88,7 +88,7 @@ function SimulatorPage() {
   const restart = () => {
     setSim(createState());
     setStatus("off");
-    toast("Simulator reset", { description: "Virtual balance and history cleared." });
+    toast("Preview reset", { description: "Virtual balance and history cleared." });
   };
 
   const save = () => {
@@ -105,7 +105,7 @@ function SimulatorPage() {
     setSettings(clean);
     setDraft(clean);
     window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(clean));
-    toast.success("Configuration saved", { description: "The simulated engine uses the new values straight away." });
+    toast.success("Configuration saved", { description: "The browser preview uses the new values straight away." });
   };
 
   const exportCsv = () => {
@@ -117,11 +117,11 @@ function SimulatorPage() {
       "id,setup,symbol,side,lot,entry,exit,tp,sl,opened_tick,closed_tick,pnl,reason",
       ...sim.closed.map((t) => [t.id, t.setupId, t.symbol, t.side, t.lot, t.entry, t.exit, t.tp, t.sl, t.openedAt, t.closedAt, t.pnl, t.reason].join(",")),
     ];
-    const blob = new Blob([`# SIMULATED DATA - not real trades\n${rows.join("\n")}`], { type: "text/csv" });
+    const blob = new Blob([`# PREVIEW DATA - generated in browser; not broker trades\n${rows.join("\n")}`], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "flaxbot-demo-history.csv";
+    a.download = "flaxbot-preview-history.csv";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -133,9 +133,9 @@ function SimulatorPage() {
       <div className="border-b border-warn/40 bg-warn/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-1.5 rounded-md bg-warn px-2 py-0.5 font-mono text-xs font-bold uppercase text-warn-foreground">
-            <FlaskConical className="h-3.5 w-3.5" /> Simulation mode
+              <Info className="h-3.5 w-3.5" /> Prototype mode
           </span>
-          <span className="text-foreground">Virtual balance · random-walk prices · no broker connected · nothing is real.</span>
+          <span className="text-foreground">Virtual balance · generated prices · no broker connection or live orders.</span>
         </div>
       </div>
 
@@ -145,7 +145,7 @@ function SimulatorPage() {
           <div className="flex items-center gap-3">
             <span className={`h-2.5 w-2.5 rounded-full ${status === "on" ? "bg-up animate-pulse-dot" : status === "paused" ? "bg-warn" : "bg-hint"}`} />
             <div>
-              <div className="text-xs text-muted-foreground">Engine (simulated)</div>
+              <div className="text-xs text-muted-foreground">Engine preview</div>
               <div className="font-bold capitalize" data-testid="engine-status">{status === "on" ? "Running" : status === "paused" ? "Paused" : "Off"}</div>
             </div>
           </div>
@@ -155,7 +155,7 @@ function SimulatorPage() {
             <CtrlButton active={status === "off"} onClick={() => setEngine("off")} icon={<Power className="h-4 w-4" />} label="Off" />
             <CtrlButton onClick={restart} icon={<RotateCcw className="h-4 w-4" />} label="Restart" />
           </div>
-          <div className="flex items-center gap-1 rounded-lg border border-border p-1 sm:ml-auto" role="group" aria-label="Simulation speed">
+          <div className="flex items-center gap-1 rounded-lg border border-border p-1 sm:ml-auto" role="group" aria-label="Price update speed">
             {SPEEDS.map((s) => (
               <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s} className={`rounded-md px-2.5 py-1 font-mono text-xs ${speed === s ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
                 {s}×
@@ -177,7 +177,7 @@ function SimulatorPage() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-6">
             {/* Chart */}
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-raised watermark">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-raised">
               <div className="flex flex-wrap items-center gap-1 border-b border-border p-2">
                 {SIM_SYMBOLS.map((s) => (
                   <button key={s.symbol} type="button" onClick={() => setView(s.symbol)} aria-pressed={view === s.symbol} className={`rounded-md px-3 py-1.5 font-mono text-xs ${view === s.symbol ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground"}`}>
@@ -185,7 +185,7 @@ function SimulatorPage() {
                     {settings.symbols.includes(s.symbol) && <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-up align-middle" />}
                   </button>
                 ))}
-                <span className="ml-auto pr-2 font-mono text-[10px] uppercase tracking-widest text-warn">Simulated feed</span>
+                <span className="ml-auto pr-2 font-mono text-[10px] uppercase tracking-widest text-warn">Generated feed</span>
               </div>
               <div className="p-3">
                 <PriceChart history={sim.history[view] ?? []} positions={viewPositions} decimals={spec.decimals} />
@@ -195,7 +195,7 @@ function SimulatorPage() {
             {/* Open positions */}
             <Panel title={`Open positions (${sim.positions.length})`}>
               {sim.positions.length === 0 ? (
-                <Empty text={status === "on" ? "Scanning for a simulated setup…" : "Turn the engine on to start simulated trading."} />
+                <Empty text={status === "on" ? "Scanning for an example setup…" : "Turn on the preview to view generated positions."} />
               ) : (
                 <Table head={["#", "Symbol", "Side", "Lot", "Entry", "TP", "SL", "P&L"]}>
                   {sim.positions.map((p) => {
@@ -228,7 +228,7 @@ function SimulatorPage() {
               }
             >
               {sim.closed.length === 0 ? (
-                <Empty text="No closed simulated trades yet." />
+                <Empty text="No generated positions to show yet." />
               ) : (
                 <div className="max-h-80 overflow-y-auto">
                   <Table head={["#", "Symbol", "Side", "Entry", "Exit", "Reason", "P&L"]}>

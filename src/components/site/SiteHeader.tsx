@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-import { DemoPill, LogoMark } from "./Logo";
+import { LogoMark } from "./Logo";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { Ticker } from "./Ticker";
 
@@ -23,7 +23,6 @@ export function SiteHeader() {
         <Link to="/" className="flex shrink-0 items-center gap-2 font-bold tracking-tight">
           <LogoMark />
           <span>FlaxBot</span>
-          <DemoPill />
         </Link>
         <nav className="mx-auto hidden items-center gap-7 text-sm text-muted-foreground lg:flex" aria-label="Main">
           {NAV.map((n) => (
@@ -38,7 +37,7 @@ export function SiteHeader() {
             Free Download
           </Link>
           <Link to="/checkout" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:brightness-110">
-            Get License / Access Key
+            Get License Key
           </Link>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
@@ -47,7 +46,7 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right" className="w-72 border-border bg-raised">
             <SheetTitle className="flex items-center gap-2">
-              FlaxBot <DemoPill />
+              FlaxBot
             </SheetTitle>
             <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile">
               {NAV.map((n) => (
@@ -59,7 +58,7 @@ export function SiteHeader() {
                 Free Download
               </Link>
               <Link to="/checkout" onClick={() => setOpen(false)} className="mt-3 rounded-lg bg-primary px-3 py-2.5 text-center font-semibold text-primary-foreground">
-                Get License / Access Key
+                Get License Key
               </Link>
             </nav>
             <div className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">

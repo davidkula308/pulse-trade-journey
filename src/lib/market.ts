@@ -1,4 +1,4 @@
-/** Simulated market data for the demo. None of these prices are live. */
+/** Seed values for the illustrative price ticker; none of these prices are live. */
 export type TickerItem = { symbol: string; price: number; change: number; decimals: number };
 
 export const TICKER_SEED: TickerItem[] = [

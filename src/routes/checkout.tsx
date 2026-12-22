@@ -1,19 +1,18 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, Check, Copy, FlaskConical, KeyRound, Mail, MessageCircle, QrCode } from "lucide-react";
+import { ArrowLeft, Check, Copy, Info, KeyRound, Mail, MessageCircle, QrCode } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
-import { DemoPill } from "@/components/site/Logo";
 import { PageShell } from "@/components/site/PageShell";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Get license / access key — FlaxBot demo (no payment taken)" },
-      { name: "description", content: "Walk through the FlaxBot license flow: pick a coin, choose where the key goes, generate a demo address. Everything is simulated and nothing is charged." },
-      { property: "og:title", content: "FlaxBot — Get license / access key (demo)" },
-      { property: "og:description", content: "A simulated license checkout. No payment is taken and no real address is shown." },
+      { title: "Get license key — FlaxBot" },
+      { name: "description", content: "Preview the FlaxBot checkout interface. Coin, delivery, payment-address and confirmation steps use placeholders; no payment is processed." },
+      { property: "og:title", content: "FlaxBot — Get license key" },
+      { property: "og:description", content: "An interactive checkout preview. No payment is processed and no real wallet address is generated." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -32,17 +31,17 @@ const COINS: Coin[] = [
 ];
 
 type Channel = "email" | "whatsapp";
-type Step = 1 | 2 | 3;
+type Step = 1 | 2 | 3 | 4;
 
-/** Obviously fake placeholder. It is not a valid address on any chain, so nothing sent to it could ever arrive. */
-function demoAddress(symbol: string) {
-  return `DEMO-${symbol}-NOT-A-REAL-ADDRESS`;
+/** Placeholder only. It is not a valid address on any chain. */
+function placeholderAddress(symbol: string) {
+  return `PREVIEW-${symbol}-NOT-A-REAL-ADDRESS`;
 }
 
-function makeKey() {
+function makePreviewKey() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const part = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)] ?? "X").join("");
-  return `DEMO-${part()}-${part()}`;
+  return `PREVIEW-${part()}-${part()}`;
 }
 
 function Checkout() {
@@ -60,7 +59,7 @@ function Checkout() {
   const coin = COINS.find((c) => c.id === coinId) ?? COINS[0]!;
   const target = channel === "email" ? email.trim() : whatsapp.trim();
   const targetValid = channel === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target) : /^\+?[0-9 ]{7,18}$/.test(target);
-  const address = demoAddress(coin.symbol);
+  const address = placeholderAddress(coin.symbol);
 
   const pickCoin = (c: Coin) => {
     setCoinId(c.id);
@@ -83,16 +82,16 @@ function Checkout() {
       <section className="grid-bg px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <div className="flex flex-wrap items-center gap-3 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm">
-            <FlaskConical className="h-4 w-4 text-warn" />
-            <span>Demo checkout. Nothing is charged, no real wallet address is shown, and nothing you type is sent anywhere.</span>
+            <Info className="h-4 w-4 text-warn" />
+            <span>Checkout preview only. Nothing is charged, the address is a placeholder, and form entries stay in this browser.</span>
           </div>
 
           <h1 className="mt-10 flex flex-wrap items-center gap-3 text-4xl font-black tracking-tight sm:text-5xl">
-            Get license / access key <DemoPill className="text-xs" />
+            Get License Key
           </h1>
 
           <ol className="mt-6 flex items-center gap-2 text-xs" aria-label="Checkout steps">
-            {(["Choose how to pay", "Delivery", "Address"] as const).map((label, i) => {
+            {(["Method", "Delivery", "Pay", "Confirm"] as const).map((label, i) => {
               const n = (i + 1) as Step;
               const active = step === n;
               return (
@@ -108,12 +107,12 @@ function Checkout() {
               <Card title="Choose how to pay">
                 <div className="flex items-center justify-between rounded-lg border border-border bg-background p-4">
                   <div>
-                    <div className="font-bold">FlaxBot license</div>
-                    <div className="text-sm text-muted-foreground">€500 · paid once</div>
+                    <div className="font-bold">Order summary · FlaxBot license</div>
+                    <div className="text-sm text-muted-foreground">Example price · no purchase available</div>
                   </div>
                   <div className="text-right">
-                    <div className="text-2xl font-black">€500</div>
-                    <div className="text-xs text-warn">demo price, nothing charged</div>
+                    <div className="text-2xl font-black">£500</div>
+                    <div className="text-xs text-warn">example price · not charged</div>
                   </div>
                 </div>
 
@@ -184,7 +183,7 @@ function Checkout() {
                 ) : (
                   <input id="delivery-target" type="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} placeholder="+00 000 000 0000" autoComplete="off" className="mt-1.5 h-11 w-full rounded-lg border border-input bg-background px-3 text-sm outline-hidden focus:border-primary" />
                 )}
-                <p className="mt-1.5 text-xs text-hint">Demo only: this stays in your browser and no message is ever sent. Use a made-up value.</p>
+                <p className="mt-1.5 text-xs text-hint">This preview stays in your browser and sends no message. Use a placeholder value.</p>
 
                 <h3 className="mt-6 text-sm font-semibold">Delivery message preview</h3>
                 <div className="mt-2 rounded-lg border border-dashed border-input bg-background p-4 text-sm" data-testid="delivery-preview">
@@ -192,14 +191,14 @@ function Checkout() {
                     {channel === "email" ? `To: ${target || "your email"} · Subject: Your FlaxBot access key` : `WhatsApp to ${target || "your number"}`}
                   </div>
                   <p className="mt-2 text-muted-foreground">
-                    Hi! Thanks for your FlaxBot license ({coin.symbol} on {network}). Your access key is <span className="font-mono text-foreground">DEMO-XXXX-XXXX</span>. This is a demo message, so the key unlocks nothing.
+                    Sample message: your FlaxBot license selection is {coin.symbol} on {network}. A sample access key would appear here; no message is sent and no key is issued.
                   </p>
                 </div>
 
                 <label className="mt-5 flex items-start gap-2 text-sm text-muted-foreground">
                   <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--color-primary)]" />
                   <span>
-                    I accept the <Link to="/terms" className="text-primary underline">demo terms</Link> and understand that this is a simulation.
+                    I accept the <Link to="/terms" className="text-primary underline">preview terms</Link> and understand that no live order or payment is created.
                   </span>
                 </label>
 
@@ -221,24 +220,24 @@ function Checkout() {
             )}
 
             {step === 3 && (
-              <Card title="Payment address">
+              <Card title="Payment address preview">
                 <div className="grid gap-2 rounded-lg border border-border bg-background p-4 text-sm sm:grid-cols-3">
-                  <Summary k="License" v="€500 · paid once (demo)" />
+                  <Summary k="Example total" v="£500 · not charged" />
                   <Summary k="Coin" v={`${coin.symbol} · ${network}`} />
                   <Summary k="Key goes to" v={`${channel === "email" ? "Email" : "WhatsApp"}: ${target}`} />
                 </div>
 
                 {!showAddress ? (
                   <PrimaryButton onClick={() => setShowAddress(true)}>
-                    <QrCode className="h-4 w-4" /> Generate address
+                    <QrCode className="h-4 w-4" /> Show placeholder address
                   </PrimaryButton>
                 ) : (
                   <div className="mt-6 space-y-4">
-                    <div className="mx-auto w-fit rounded-xl bg-white p-4" data-testid="demo-qr">
-                      <QRCodeSVG value={`FLAXBOT DEMO - NOT A REAL ADDRESS - ${coin.symbol}`} size={176} />
+                    <div className="mx-auto w-fit rounded-xl bg-white p-4" data-testid="preview-qr">
+                      <QRCodeSVG value={`FLAXBOT PREVIEW - NOT A PAYMENT ADDRESS - ${coin.symbol}`} size={176} />
                     </div>
                     <div className="flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3">
-                      <code className="min-w-0 flex-1 break-all font-mono text-sm font-bold" data-testid="demo-address">
+                      <code className="min-w-0 flex-1 break-all font-mono text-sm font-bold" data-testid="preview-address">
                         {address}
                       </code>
                       <button type="button" onClick={() => void copy(address)} className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs text-muted-foreground hover:text-foreground">
@@ -247,30 +246,42 @@ function Checkout() {
                       </button>
                     </div>
                     <p className="rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-xs">
-                      This is a placeholder, not a real wallet. It is not valid on any network, so never send money to it.
+                      This is a placeholder, not a wallet or payment destination. It is invalid on every network. Never send money to it.
                     </p>
-
-                    {key ? (
-                      <div className="flex items-center gap-2 rounded-lg border border-primary/40 bg-background p-4">
-                        <KeyRound className="h-5 w-5 text-primary" />
-                        <code className="font-mono text-lg font-bold tracking-wider" data-testid="demo-key">
-                          {key}
-                        </code>
-                        <Link to="/simulator" className="ml-auto text-xs text-primary hover:underline">
-                          Open simulator
-                        </Link>
-                      </div>
-                    ) : (
-                      <button type="button" onClick={() => setKey(makeKey())} className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border text-sm font-semibold transition hover:bg-accent">
-                        <KeyRound className="h-4 w-4" /> Simulate payment received
-                      </button>
-                    )}
-                    {key && <p className="text-xs text-hint">This key is random text. It unlocks nothing and isn't checked anywhere.</p>}
+                    <button type="button" onClick={() => { setKey(makePreviewKey()); setStep(4); }} className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border text-sm font-semibold transition hover:bg-accent">
+                      <KeyRound className="h-4 w-4" /> View confirmation preview
+                    </button>
                   </div>
                 )}
 
                 <button type="button" onClick={() => setStep(2)} className="mt-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
                   <ArrowLeft className="h-4 w-4" /> Back
+                </button>
+              </Card>
+            )}
+
+            {step === 4 && (
+              <Card title="Confirmation preview">
+                <div className="grid gap-2 rounded-lg border border-border bg-background p-4 text-sm sm:grid-cols-3">
+                  <Summary k="Example total" v="£500 · not charged" />
+                  <Summary k="Payment method" v={`${coin.symbol} · ${network}`} />
+                  <Summary k="Delivery" v={channel === "email" ? "Email preview" : "WhatsApp preview"} />
+                </div>
+                <div className="mt-5 flex items-center gap-3 rounded-lg border border-primary/40 bg-background p-4">
+                  <KeyRound className="h-5 w-5 shrink-0 text-primary" />
+                  <div>
+                    <div className="font-semibold">Sample access key</div>
+                    <code className="font-mono text-lg font-bold tracking-wider" data-testid="preview-key">{key}</code>
+                  </div>
+                </div>
+                <p className="mt-4 rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-sm">
+                  No order, payment or license was created. This sample key is not redeemable and unlocks nothing.
+                </p>
+                <Link to="/simulator" className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary font-semibold text-primary-foreground hover:brightness-110">
+                  Open browser preview
+                </Link>
+                <button type="button" onClick={() => setStep(3)} className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+                  <ArrowLeft className="h-4 w-4" /> Back to payment preview
                 </button>
               </Card>
             )}

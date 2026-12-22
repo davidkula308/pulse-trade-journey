@@ -174,31 +174,12 @@
   background-size: 48px 48px;
 }
 
-@utility demo-stripes {
+@utility prototype-stripes {
   background-image: repeating-linear-gradient(
     135deg,
     var(--warn) 0 14px,
     oklch(0.72 0.15 75) 14px 28px
   );
-}
-
-@utility watermark {
-  &::after {
-    content: "SIMULATION";
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-mono);
-    font-weight: 800;
-    font-size: clamp(2.5rem, 7vw, 6rem);
-    letter-spacing: 0.15em;
-    color: var(--warn);
-    opacity: 0.05;
-    transform: rotate(-12deg);
-    pointer-events: none;
-  }
 }
 
 @keyframes ticker {

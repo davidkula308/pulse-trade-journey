@@ -9,11 +9,3 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
     </svg>
   );
 }
-
-export function DemoPill({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center rounded-md bg-warn px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-warn-foreground ${className}`}>
-      Demo
-    </span>
-  );
-}

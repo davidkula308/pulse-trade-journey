@@ -28,7 +28,7 @@ export function PriceChart({ history, positions, decimals }: Props) {
 
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-64 w-full sm:h-72" role="img" aria-label="Simulated price chart">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-64 w-full sm:h-72" role="img" aria-label="Illustrative price chart">
         {[0.25, 0.5, 0.75].map((f) => (
           <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} className="stroke-border" strokeWidth="1" />
         ))}
