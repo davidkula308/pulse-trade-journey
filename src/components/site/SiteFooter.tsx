@@ -16,7 +16,7 @@ export function SiteFooter() {
             Micro-reversal strategy for supported trading platforms.
           </p>
           <a href={TELEGRAM_SUPPORT_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-            Telegram support · @FARIS_NABIL
+            Telegram support · @FLUX_BOT_ADMIN
           </a>
         </div>
         <FooterCol title="Product">

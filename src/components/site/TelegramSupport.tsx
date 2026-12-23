@@ -1,6 +1,6 @@
 import { MessageCircle } from "lucide-react";
 
-export const TELEGRAM_SUPPORT_URL = "https://t.me/FARIS_NABIL";
+export const TELEGRAM_SUPPORT_URL = "https://t.me/FLUX_BOT_ADMIN";
 
 export function TelegramSupportCard() {
   return (
@@ -16,7 +16,7 @@ export function TelegramSupportCard() {
         rel="noreferrer"
         className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
       >
-        <MessageCircle className="h-4 w-4" /> @FARIS_NABIL
+        <MessageCircle className="h-4 w-4" /> @FLUX_BOT_ADMIN
       </a>
     </section>
   );
@@ -28,7 +28,7 @@ export function TelegramSupportButton() {
       href={TELEGRAM_SUPPORT_URL}
       target="_blank"
       rel="noreferrer"
-      aria-label="Telegram support @FARIS_NABIL"
+      aria-label="Telegram support @FLUX_BOT_ADMIN"
       className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 rounded-xl border border-primary/50 bg-raised px-3 py-2.5 text-left shadow-xl transition hover:border-primary hover:bg-accent"
     >
       <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
@@ -36,7 +36,7 @@ export function TelegramSupportButton() {
       </span>
       <span className="pr-1">
         <span className="block text-xs font-bold">Telegram support</span>
-        <span className="block text-[10px] text-muted-foreground">@FARIS_NABIL</span>
+        <span className="block text-[10px] text-muted-foreground">@FLUX_BOT_ADMIN</span>
       </span>
     </a>
   );
