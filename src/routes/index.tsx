@@ -15,10 +15,9 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { toast } from "sonner";
 
-import { SignInUnavailableDialog } from "@/components/site/SignInUnavailableDialog";
 import { HeroCandles } from "@/components/site/HeroCandles";
+import { PlatformDownloadDialog } from "@/components/site/PlatformDownloadDialog";
 import { PageShell, SectionLabel } from "@/components/site/PageShell";
 
 export const Route = createFileRoute("/")({
@@ -68,8 +67,12 @@ const LIFECYCLE = [
 ] as const;
 
 function Home() {
-  const [signUp, setSignUp] = useState<{ open: boolean; where?: string }>({ open: false });
-  const openSignUp = (where?: string) => setSignUp(where ? { open: true, where } : { open: true });
+  const [downloadOptions, setDownloadOptions] = useState<{
+    open: boolean;
+    platform: "Windows" | "macOS" | "iOS" | "Web Terminal";
+  }>({ open: false, platform: "Windows" });
+  const openDownloadOptions = (platform: "Windows" | "macOS" | "iOS" | "Web Terminal") =>
+    setDownloadOptions({ open: true, platform });
 
   return (
     <PageShell>
@@ -235,24 +238,28 @@ function Home() {
             Pick your device.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Choose a platform to review the layout. No app files are attached or available to download.
+            Choose a platform to download the Android app, review desktop and iOS options, or open the web terminal.
           </p>
           <div className="mt-12 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
-            <DownloadCard icon={Monitor} title="Windows & macOS" lines={["Windows 10 (64-bit) or later", "macOS 12 Monterey or later"]} action="Sign up" onClick={() => openSignUp("Windows")} />
+            <DownloadCard icon={Monitor} title="Windows & macOS" lines={["Windows 10 (64-bit) or later", "macOS 12 Monterey or later"]} action="Sign up" onClick={() => openDownloadOptions("Windows")} />
             <DownloadCard
               icon={Smartphone}
               title="Android"
               lines={["Android 8.0 or later"]}
               action="Download for Android"
-              onClick={() => toast("Download unavailable", { description: "No app file is attached yet." })}
+              href="/downloads/high-frequency-bot.apk"
             />
-            <DownloadCard icon={Smartphone} title="iOS" lines={["iOS 16 or later"]} action="Sign up" onClick={() => openSignUp("iOS")} />
-            <DownloadCard icon={Globe} title="Web Terminal" lines={["No install required.", "Runs in your browser."]} action="Sign up" onClick={() => openSignUp("Web")} />
+            <DownloadCard icon={Smartphone} title="iOS" lines={["iOS 16 or later"]} action="Sign up" onClick={() => openDownloadOptions("iOS")} />
+            <DownloadCard icon={Globe} title="Web Terminal" lines={["No install required.", "Runs in your browser."]} action="Sign up" onClick={() => openDownloadOptions("Web Terminal")} />
           </div>
         </div>
       </section>
 
-      <SignInUnavailableDialog open={signUp.open} onOpenChange={(open) => setSignUp((s) => ({ ...s, open }))} {...(signUp.where ? { initialWhere: signUp.where } : {})} key={signUp.where ?? "none"} />
+      <PlatformDownloadDialog
+        open={downloadOptions.open}
+        onOpenChange={(open) => setDownloadOptions((options) => ({ ...options, open }))}
+        initialPlatform={downloadOptions.platform}
+      />
     </PageShell>
   );
 }
@@ -271,7 +278,7 @@ function Step({ n, title, text, link }: { n: string; title: string; text: string
   );
 }
 
-function DownloadCard({ icon: Icon, title, lines, action, onClick, disabled }: { icon: typeof Monitor; title: string; lines: string[]; action: string; onClick: () => void; disabled?: boolean }) {
+function DownloadCard({ icon: Icon, title, lines, action, onClick, href }: { icon: typeof Monitor; title: string; lines: string[]; action: string; onClick?: () => void; href?: string }) {
   return (
     <div className="flex flex-col rounded-2xl border border-border bg-raised p-6">
       <Icon className="h-6 w-6 text-primary" />
@@ -281,14 +288,19 @@ function DownloadCard({ icon: Icon, title, lines, action, onClick, disabled }: {
           <p key={l}>{l}</p>
         ))}
       </div>
-      <button
-        type="button"
-        onClick={onClick}
-        className={`mt-6 h-10 rounded-lg text-sm font-semibold transition ${disabled ? "border border-dashed border-input text-hint" : "bg-primary text-primary-foreground hover:brightness-110"}`}
-      >
-        {action}
-        {disabled ? " (disabled)" : ""}
-      </button>
+      {href ? (
+        <a href={href} download className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition hover:brightness-110">
+          <Download className="h-4 w-4" /> {action}
+        </a>
+      ) : (
+        <button
+          type="button"
+          onClick={onClick}
+          className="mt-6 h-10 rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition hover:brightness-110"
+        >
+          {action}
+        </button>
+      )}
     </div>
   );
 }

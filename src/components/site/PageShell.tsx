@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { TelegramSupportButton } from "./TelegramSupport";
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
@@ -9,6 +10,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
+      <TelegramSupportButton />
     </div>
   );
 }

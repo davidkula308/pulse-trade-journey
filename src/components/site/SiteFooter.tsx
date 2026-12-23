@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { LogoMark } from "./Logo";
+import { TELEGRAM_SUPPORT_URL } from "./TelegramSupport";
 
 export function SiteFooter() {
   return (
@@ -14,6 +15,9 @@ export function SiteFooter() {
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
             Micro-reversal strategy for supported trading platforms.
           </p>
+          <a href={TELEGRAM_SUPPORT_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+            Telegram support · @FARIS_NABIL
+          </a>
         </div>
         <FooterCol title="Product">
           <Link to="/" hash="features">Features</Link>

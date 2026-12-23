@@ -1,10 +1,11 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, Check, Copy, QrCode, Mail, MessageCircle } from "lucide-react";
+import { ArrowLeft, Check, Copy, ExternalLink, QrCode, Mail, MessageCircle } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { PageShell } from "@/components/site/PageShell";
+import { TelegramSupportCard, TELEGRAM_SUPPORT_URL } from "@/components/site/TelegramSupport";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -41,9 +42,13 @@ function Checkout() {
   const [accepted, setAccepted] = useState(false);
   const [showAddress, setShowAddress] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [transactionId, setTransactionId] = useState("");
+  const [reviewPrepared, setReviewPrepared] = useState(false);
   const coin = COINS.find((c) => c.id === coinId) ?? COINS[0]!;
   const target = channel === "email" ? email.trim() : whatsapp.trim();
   const targetValid = channel === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target) : /^\+?[0-9 ]{7,18}$/.test(target);
+  const normalizedTransactionId = transactionId.trim();
+  const transactionIdValid = /^[a-zA-Z0-9:_-]{12,200}$/.test(normalizedTransactionId);
 
   const pickCoin = (c: Coin) => {
     setCoinId(c.id);
@@ -60,6 +65,20 @@ function Checkout() {
     } catch {
       toast("Couldn't copy address", { description: "Select the address and copy it manually." });
     }
+  };
+
+  const prepareReviewRequest = () => {
+    const message = [
+      "FluxBot payment review request",
+      `Order: FluxBot license · £500`,
+      `Payment method: ${coin.symbol} · ${network}`,
+      `Receiving address: ${coin.address}`,
+      `Transaction ID: ${normalizedTransactionId}`,
+      `Delivery: ${channel === "email" ? "Email" : "WhatsApp"} · ${target}`,
+    ].join("\n");
+    const telegramUrl = `${TELEGRAM_SUPPORT_URL}?text=${encodeURIComponent(message)}`;
+    window.open(telegramUrl, "_blank", "noopener,noreferrer");
+    setReviewPrepared(true);
   };
 
   return (
@@ -190,6 +209,9 @@ function Checkout() {
                   <Summary k="Coin" v={`${coin.symbol} · ${network}`} />
                   <Summary k="Key goes to" v={`${channel === "email" ? "Email" : "WhatsApp"}: ${target}`} />
                 </div>
+                <p className="mt-4 rounded-lg border border-warn/40 bg-warn/10 p-3 text-xs text-muted-foreground">
+                  This demo does not process or verify payments or automatically issue a key. Confirm payment details with support before sending funds; crypto transfers cannot be reversed.
+                </p>
                 {!showAddress ? (
                   <PrimaryButton onClick={() => setShowAddress(true)}>
                     <QrCode className="h-4 w-4" /> Generate Address
@@ -208,6 +230,9 @@ function Checkout() {
                       </button>
                     </div>
                     <p className="text-xs text-muted-foreground">Only send {coin.symbol} using the {network} network. Transfers on the wrong network may be lost.</p>
+                    <PrimaryButton onClick={() => setStep(4)}>
+                      I have paid <ExternalLink className="h-4 w-4" />
+                    </PrimaryButton>
                   </div>
                 )}
 
@@ -216,6 +241,73 @@ function Checkout() {
                 </button>
               </Card>
             )}
+
+            {step === 4 && (
+              <Card title={reviewPrepared ? "Payment review" : "Submit payment for review"}>
+                {reviewPrepared ? (
+                  <div className="space-y-4">
+                    <div className="rounded-xl border border-primary/40 bg-primary/10 p-4">
+                      <h3 className="font-bold">Your details are ready in Telegram</h3>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        Send the prepared message in Telegram to submit your payment for review. The team can review it after receiving your transaction ID and will follow up through your selected delivery channel.
+                      </p>
+                    </div>
+                    <a
+                      href={`${TELEGRAM_SUPPORT_URL}?text=${encodeURIComponent(`FluxBot payment review request\nOrder: FluxBot license · £500\nPayment method: ${coin.symbol} · ${network}\nReceiving address: ${coin.address}\nTransaction ID: ${normalizedTransactionId}\nDelivery: ${channel === "email" ? "Email" : "WhatsApp"} · ${target}`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 font-semibold text-primary-foreground hover:brightness-110"
+                    >
+                      <MessageCircle className="h-4 w-4" /> Open Telegram request
+                    </a>
+                    <p className="text-xs text-muted-foreground">The request is not submitted until you send it in Telegram. Never share passwords, seed phrases or private keys.</p>
+                    <button type="button" onClick={() => setStep(3)} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+                      <ArrowLeft className="h-4 w-4" /> Back to payment details
+                    </button>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      if (transactionIdValid) prepareReviewRequest();
+                    }}
+                  >
+                    <label className="block text-sm font-medium" htmlFor="transaction-id">Transaction ID (TXID)</label>
+                    <input
+                      id="transaction-id"
+                      name="transactionId"
+                      autoComplete="off"
+                      spellCheck={false}
+                      required
+                      minLength={12}
+                      maxLength={200}
+                      value={transactionId}
+                      onChange={(event) => setTransactionId(event.target.value)}
+                      placeholder="Paste the TXID"
+                      className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3 font-mono text-sm outline-hidden focus:border-primary"
+                    />
+                    <p className="mt-2 text-xs text-muted-foreground">You can find it in your wallet’s transaction history.</p>
+                    {transactionId.length > 0 && !transactionIdValid && (
+                      <p className="mt-2 text-xs text-down">Enter a transaction ID using 12–200 letters, numbers, colons, underscores or hyphens.</p>
+                    )}
+                    <button
+                      type="submit"
+                      disabled={!transactionIdValid}
+                      className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 font-semibold text-primary-foreground hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Submit for review <ExternalLink className="h-4 w-4" />
+                    </button>
+                    <button type="button" onClick={() => setStep(3)} className="mt-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+                      <ArrowLeft className="h-4 w-4" /> Back
+                    </button>
+                  </form>
+                )}
+              </Card>
+            )}
+          </div>
+
+          <div className="mt-8">
+            <TelegramSupportCard />
           </div>
         </div>
       </section>
