@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { PriceChart } from "@/components/sim/PriceChart";
 import { PageShell } from "@/components/site/PageShell";
+import { FOREX_PAIR_OPTIONS, FOREX_STRATEGY_OPTIONS } from "@/lib/trading-options";
 import {
   DEFAULT_SETTINGS,
   SIM_SYMBOLS,
@@ -53,6 +54,8 @@ function SimulatorPage() {
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [view, setView] = useState<string>("EURUSD");
   const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
+  const [selectedPair, setSelectedPair] = useState<(typeof FOREX_PAIR_OPTIONS)[number]>("EURUSD");
+  const [selectedStrategy, setSelectedStrategy] = useState(FOREX_STRATEGY_OPTIONS[0]?.name ?? "MACD Crossover");
   const settingsRef = useRef(settings);
   const statusRef = useRef(status);
   settingsRef.current = settings;
@@ -65,6 +68,7 @@ function SimulatorPage() {
       const parsed = { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<SimSettings>) };
       setSettings(parsed);
       setDraft(parsed);
+      if (parsed.symbols[0]) setSelectedPair(parsed.symbols[0] as (typeof FOREX_PAIR_OPTIONS)[number]);
     } catch {
       window.localStorage.removeItem(SETTINGS_KEY);
     }
@@ -107,7 +111,7 @@ function SimulatorPage() {
       tpPips: clamp(draft.tpPips, 1, 500),
       slPips: clamp(draft.slPips, 1, 500),
       cooldownTicks: Math.round(clamp(draft.cooldownTicks, 0, 100)),
-      symbols: draft.symbols.length ? draft.symbols : ["EURUSD"],
+      symbols: activeTab === "position" ? [selectedPair] : (draft.symbols.length ? draft.symbols : ["EURUSD"]),
     };
     setSettings(clean);
     setDraft(clean);
@@ -211,11 +215,23 @@ function SimulatorPage() {
                 </div>
               </div>
               <div>
-                <h3 className="mb-2 text-sm font-semibold">Strategy</h3>
-                <div className="rounded-xl border border-border bg-background px-4 py-3">
-                  <div className="font-semibold">Micro-reversal</div>
-                  <p className="mt-1 text-xs text-muted-foreground">The simulator fades a recent short move using generated prices.</p>
-                </div>
+                <label className="block space-y-1.5 text-sm font-semibold">
+                  Strategy
+                  <select
+                    value={selectedStrategy}
+                    onChange={(event) => setSelectedStrategy(event.target.value)}
+                    className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-hidden focus:border-primary"
+                  >
+                    {FOREX_STRATEGY_OPTIONS.map((strategy) => (
+                      <option key={strategy.name} value={strategy.name}>{strategy.name}</option>
+                    ))}
+                  </select>
+                </label>
+                {FOREX_STRATEGY_OPTIONS.find((strategy) => strategy.name === selectedStrategy) && (
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                    {FOREX_STRATEGY_OPTIONS.find((strategy) => strategy.name === selectedStrategy)?.advantage}
+                  </p>
+                )}
               </div>
             </div>
 

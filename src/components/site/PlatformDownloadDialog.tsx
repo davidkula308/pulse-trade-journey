@@ -1,9 +1,11 @@
+import { Activity, ArrowLeft, CheckCircle2, Info, MessageCircle, Settings2, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2, Info, MessageCircle } from "lucide-react";
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { LogoMark } from "@/components/site/Logo";
 import { TELEGRAM_SUPPORT_URL } from "@/components/site/TelegramSupport";
+import { FOREX_PAIR_OPTIONS, FOREX_STRATEGY_OPTIONS } from "@/lib/trading-options";
 
 type Platform = "Windows" | "macOS" | "iOS" | "Web Terminal";
 type Device = Exclude<Platform, "Web Terminal"> | "Android";
@@ -148,6 +150,9 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
   const [showInstallGuide, setShowInstallGuide] = useState(true);
   const [signInAttempted, setSignInAttempted] = useState(false);
   const [accessCodeError, setAccessCodeError] = useState("");
+  const [activeSection, setActiveSection] = useState<"strategy" | "position" | "overview">("strategy");
+  const [selectedPair, setSelectedPair] = useState<(typeof FOREX_PAIR_OPTIONS)[number]>("EURUSD");
+  const [selectedStrategy, setSelectedStrategy] = useState(FOREX_STRATEGY_OPTIONS[0]?.name ?? "MACD Crossover");
 
   useEffect(() => {
     if (!open) return;
@@ -160,6 +165,9 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
     setShowInstallGuide(true);
     setSignInAttempted(false);
     setAccessCodeError("");
+    setActiveSection("strategy");
+    setSelectedPair("EURUSD");
+    setSelectedStrategy(FOREX_STRATEGY_OPTIONS[0]?.name ?? "MACD Crossover");
   }, [initialPlatform, open]);
 
   const handleSignIn = (event: FormEvent<HTMLFormElement>) => {
@@ -180,6 +188,8 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
     `Trading platform: ${tradingPlatform}`,
     `Broker account ID: ${accountId}`,
     `Broker server: ${server}`,
+    `Pair: ${selectedPair}`,
+    `Strategy: ${selectedStrategy}`,
   ].join("\n");
   const reviewUrl = `${TELEGRAM_SUPPORT_URL}?text=${encodeURIComponent(reviewMessage)}`;
 
@@ -191,8 +201,8 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-xl overflow-y-auto overscroll-contain border-border bg-raised sm:rounded-2xl">
-        <DialogHeader className="sticky top-0 z-10 bg-raised pr-10">
-          <div className="flex items-center gap-2">
+        <DialogHeader className="sticky top-0 z-20 -mx-6 -mt-6 mb-1 border-b border-border bg-raised px-6 pb-4 pt-5">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => {
@@ -201,22 +211,43 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
               }}
               aria-label="Back home"
               title="Back home"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-accent hover:text-foreground"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-4 w-4" />
             </button>
-            <DialogTitle>Sign up</DialogTitle>
+            <LogoMark className="h-9 w-9" />
+            <DialogTitle className="text-xl font-bold">FluxBot</DialogTitle>
             <a
               href={TELEGRAM_SUPPORT_URL}
               target="_blank"
               rel="noreferrer"
               aria-label="Contact support on Telegram"
               title="Contact support on Telegram"
-              className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-accent hover:text-foreground"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
+              <MessageCircle className="h-4 w-4" />
             </a>
           </div>
+          {!signInAttempted && (
+            <nav className="mt-4 flex gap-2 overflow-x-auto" aria-label="FluxBot sections">
+              {([
+                ["strategy", "Strategy settings", Settings2],
+                ["position", "Position control", SlidersHorizontal],
+                ["overview", "Live overview", Activity],
+              ] as const).map(([id, label, Icon]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveSection(id)}
+                  aria-current={activeSection === id ? "page" : undefined}
+                  className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border px-3 text-xs font-semibold transition ${activeSection === id ? "border-primary/50 bg-primary/10 text-primary" : "border-border text-muted-foreground hover:text-foreground"}`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {label}
+                </button>
+              ))}
+            </nav>
+          )}
         </DialogHeader>
 
         {signInAttempted ? (
@@ -251,7 +282,7 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
               Back to sign-in form
             </button>
           </div>
-        ) : (
+        ) : activeSection === "strategy" ? (
           <form onSubmit={handleSignIn} className="space-y-5">
             <div className="space-y-2">
               <span className="text-xs font-medium text-muted-foreground">
@@ -441,6 +472,78 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
               Sign in
             </button>
           </form>
+        ) : activeSection === "position" ? (
+          <section className="space-y-5">
+            <div>
+              <h3 className="text-base font-bold">Controls</h3>
+              <p className="mt-1 text-xs text-muted-foreground">Choose the pair and configure position execution.</p>
+            </div>
+            <div>
+              <label className="block space-y-1.5 text-xs font-medium text-muted-foreground">
+                Pair
+                <select
+                  value={selectedPair}
+                  onChange={(event) => setSelectedPair(event.target.value as (typeof FOREX_PAIR_OPTIONS)[number])}
+                  className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-hidden focus:border-primary"
+                >
+                  {FOREX_PAIR_OPTIONS.map((pair) => (
+                    <option key={pair} value={pair}>{pair}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div>
+              <label className="block space-y-1.5 text-xs font-medium text-muted-foreground">
+                Strategy
+                <select
+                  value={selectedStrategy}
+                  onChange={(event) => setSelectedStrategy(event.target.value)}
+                  className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-hidden focus:border-primary"
+                >
+                  {FOREX_STRATEGY_OPTIONS.map((strategy) => (
+                    <option key={strategy.name} value={strategy.name}>{strategy.name}</option>
+                  ))}
+                </select>
+              </label>
+              {FOREX_STRATEGY_OPTIONS.find((strategy) => strategy.name === selectedStrategy) && (
+                <p className="mt-2 rounded-lg border border-border bg-background px-3 py-2 text-xs leading-5 text-muted-foreground">
+                  <span className="font-medium text-foreground">Advantage: </span>
+                  {FOREX_STRATEGY_OPTIONS.find((strategy) => strategy.name === selectedStrategy)?.advantage}
+                </p>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {[["Lot size", "0.01"], ["Number of trades", "1"], ["Take profit", "12 pips"], ["Stop loss", "12 pips"]].map(([label, value]) => (
+                <label key={label} className="space-y-1.5 text-xs font-medium text-muted-foreground">
+                  {label}
+                  <input value={value} readOnly className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground" />
+                </label>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section className="space-y-4">
+            <div>
+              <h3 className="text-base font-bold">Live overview</h3>
+              <p className="mt-1 text-xs text-muted-foreground">Generated preview data. No real broker account is connected.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {[["Balance", "—"], ["Equity", "—"], ["Floating P/L", "0.00"], ["Account", "Not linked"]].map(([label, value]) => (
+                <div key={label} className="min-h-24 rounded-xl border border-border bg-background p-4">
+                  <div className="text-xs text-muted-foreground">{label}</div>
+                  <div className="mt-3 font-mono text-base font-bold">{value}</div>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-xl border border-border bg-background p-4">
+              <h4 className="font-semibold">Open trades (0)</h4>
+              <p className="mt-3 text-xs text-muted-foreground">No open trades.</p>
+            </div>
+            <div className="rounded-xl border border-border bg-background p-4">
+              <h4 className="font-semibold">Bot log</h4>
+              <p className="mt-3 text-xs text-muted-foreground">Waiting to start…</p>
+            </div>
+          </section>
         )}
       </DialogContent>
     </Dialog>
