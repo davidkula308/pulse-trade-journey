@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, Pause, Play, Power, RotateCcw } from "lucide-react";
+import { Activity, Download, Pause, Play, Power, RotateCcw, Settings2, SlidersHorizontal } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -36,6 +36,12 @@ export const Route = createFileRoute("/simulator")({
 
 const SETTINGS_KEY = "flaxbot-settings";
 const SPEEDS = [1, 2, 4] as const;
+const DASHBOARD_TABS = [
+  { id: "settings", label: "Strategy settings", icon: Settings2 },
+  { id: "position", label: "Position control", icon: SlidersHorizontal },
+  { id: "overview", label: "Live overview", icon: Activity },
+] as const;
+type DashboardTab = (typeof DASHBOARD_TABS)[number]["id"];
 
 const money = (n: number) => `${n < 0 ? "−" : ""}$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
@@ -46,6 +52,7 @@ function SimulatorPage() {
   const [draft, setDraft] = useState<SimSettings>(DEFAULT_SETTINGS);
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [view, setView] = useState<string>("EURUSD");
+  const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const settingsRef = useRef(settings);
   const statusRef = useRef(status);
   settingsRef.current = settings;
@@ -131,8 +138,29 @@ function SimulatorPage() {
   return (
     <PageShell>
       <div className="relative mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        {/* Controls */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-border bg-raised p-4 sm:flex-row sm:items-center">
+        <nav className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Dashboard sections">
+          {DASHBOARD_TABS.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setActiveTab(id)}
+              aria-current={activeTab === id ? "page" : undefined}
+              className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition ${activeTab === id ? "border-primary/50 bg-primary/10 text-primary" : "border-border bg-raised text-muted-foreground hover:text-foreground"}`}
+            >
+              <Icon className="h-4 w-4" aria-hidden="true" />
+              {label}
+            </button>
+          ))}
+        </nav>
+
+        {/* Position controls */}
+        {activeTab === "position" && (
+          <section className="space-y-5 rounded-2xl border border-border bg-raised p-4 sm:p-5">
+            <div>
+              <h2 className="text-lg font-bold">Controls</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Manage the browser-only simulation and choose its trading pairs.</p>
+            </div>
+            <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
             <span className={`h-2.5 w-2.5 rounded-full ${status === "on" ? "bg-up animate-pulse-dot" : status === "paused" ? "bg-warn" : "bg-hint"}`} />
             <div>
@@ -155,18 +183,70 @@ function SimulatorPage() {
           </div>
         </div>
 
+            <div className="grid gap-5 md:grid-cols-2">
+              <div>
+                <h3 className="mb-2 text-sm font-semibold">Pair</h3>
+                <div className="flex flex-wrap gap-2">
+                  {SIM_SYMBOLS.map((symbol) => {
+                    const selected = draft.symbols.includes(symbol.symbol);
+                    return (
+                      <button
+                        key={symbol.symbol}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => {
+                          if (selected && draft.symbols.length === 1) {
+                            toast("At least one pair stays chosen");
+                            return;
+                          }
+                          setDraft({ ...draft, symbols: selected ? draft.symbols.filter((item) => item !== symbol.symbol) : [...draft.symbols, symbol.symbol] });
+                          setView(symbol.symbol);
+                        }}
+                        className={`rounded-lg border px-3 py-2 font-mono text-xs transition ${selected ? "border-primary bg-primary/15 text-primary" : "border-input text-muted-foreground hover:text-foreground"}`}
+                      >
+                        {symbol.symbol}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <div>
+                <h3 className="mb-2 text-sm font-semibold">Strategy</h3>
+                <div className="rounded-xl border border-border bg-background px-4 py-3">
+                  <div className="font-semibold">Micro-reversal</div>
+                  <p className="mt-1 text-xs text-muted-foreground">The simulator fades a recent short move using generated prices.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <NumField label="Lot size" value={draft.lotSize} step={0.01} onChange={(value) => setDraft({ ...draft, lotSize: value })} />
+              <NumField label="Positions per setup" value={draft.positionsPerSetup} step={1} onChange={(value) => setDraft({ ...draft, positionsPerSetup: value })} />
+              <NumField label="Take profit (pips)" value={draft.tpPips} step={1} onChange={(value) => setDraft({ ...draft, tpPips: value })} />
+              <NumField label="Stop loss (pips)" value={draft.slPips} step={1} onChange={(value) => setDraft({ ...draft, slPips: value })} />
+            </div>
+            <div className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-muted-foreground">Changes apply when saved. All orders and prices are simulated in this browser.</p>
+              <div className="flex gap-2">
+                <button type="button" onClick={save} disabled={!dirty} className="h-10 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">Save controls</button>
+                <button type="button" onClick={() => setDraft(settings)} disabled={!dirty} className="h-10 rounded-lg border border-border px-4 text-sm text-muted-foreground transition hover:text-foreground disabled:opacity-40">Discard</button>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Stats */}
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+        {activeTab === "overview" && <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
           <Stat label="Virtual balance" value={money(balance)} />
           <Stat label="Virtual equity" value={money(equity)} />
           <Stat label="Floating P&L" value={money(floating)} tone={floating} />
           <Stat label="Realized P&L" value={money(sim.realized)} tone={sim.realized} />
           <Stat label="Open setups" value={`${openSetupCount(sim.positions)} / ${settings.maxOpenSetups}`} />
           <Stat label="Win rate" value={`${winRate}% (${sim.closed.length})`} />
-        </div>
+        </div>}
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="space-y-6">
+        <div className="space-y-6">
+          {activeTab === "overview" && <div className="space-y-6">
             {/* Chart */}
             <div className="relative overflow-hidden rounded-2xl border border-border bg-raised">
               <div className="flex flex-wrap items-center gap-1 border-b border-border p-2">
@@ -184,7 +264,7 @@ function SimulatorPage() {
             </div>
 
             {/* Open positions */}
-            <Panel title={`Open positions (${sim.positions.length})`}>
+            <Panel title={`Open trades (${sim.positions.length})`}>
               {sim.positions.length === 0 ? (
                 <Empty text={status === "on" ? "Scanning generated prices for a setup…" : "Turn on the engine to view generated positions."} />
               ) : (
@@ -207,6 +287,18 @@ function SimulatorPage() {
                   })}
                 </Table>
               )}
+            </Panel>
+
+            <Panel title="Bot log">
+              <div className="flex items-start gap-3 px-4 py-4">
+                <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${status === "on" ? "bg-up animate-pulse-dot" : status === "paused" ? "bg-warn" : "bg-hint"}`} />
+                <div>
+                  <p className="font-mono text-sm">
+                    {status === "on" ? `Scanning generated prices · tick ${sim.tick}` : status === "paused" ? "Simulation paused." : "Waiting to start…"}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">Browser-generated demo activity only; no broker is connected.</p>
+                </div>
+              </div>
             </Panel>
 
             {/* History */}
@@ -243,10 +335,10 @@ function SimulatorPage() {
                 </div>
               )}
             </Panel>
-          </div>
+          </div>}
 
           {/* Settings */}
-          <aside className="h-fit space-y-5 rounded-2xl border border-border bg-raised p-5 lg:sticky lg:top-28">
+          {activeTab === "settings" && <aside className="mx-auto h-fit w-full max-w-3xl space-y-5 rounded-2xl border border-border bg-raised p-5 lg:sticky lg:top-28">
             <div>
               <h2 className="font-bold">Configuration</h2>
               <p className="text-xs text-muted-foreground">Changes apply after Save Configuration.</p>
@@ -296,7 +388,7 @@ function SimulatorPage() {
             <p className="rounded-lg bg-overlay/60 p-3 text-[11px] leading-relaxed text-muted-foreground">
               The engine here fades the last short move on random prices. Results are luck, not skill, and say nothing about real markets.
             </p>
-          </aside>
+          </aside>}
         </div>
       </div>
     </PageShell>
