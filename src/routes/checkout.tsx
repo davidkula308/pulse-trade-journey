@@ -70,7 +70,7 @@ function Checkout() {
   const prepareReviewRequest = () => {
     const message = [
       "FluxBot payment review request",
-      `Order: FluxBot license · £500`,
+      `Order: FluxBot license · £300`,
       `Payment method: ${coin.symbol} · ${network}`,
       `Receiving address: ${coin.address}`,
       `Transaction ID: ${normalizedTransactionId}`,
@@ -91,7 +91,7 @@ function Checkout() {
 
           <div className="mt-6 flex items-center justify-between rounded-xl border border-border bg-raised px-4 py-4">
             <span className="text-sm font-medium">Order summary · FluxBot license</span>
-            <span className="text-xl font-black">£500</span>
+            <span className="text-xl font-black">£300</span>
           </div>
 
           <ol className="mt-6 flex items-center gap-2 text-xs" aria-label="Checkout steps">
@@ -205,7 +205,7 @@ function Checkout() {
             {step === 3 && (
               <Card title="Payment">
                 <div className="grid gap-2 rounded-lg border border-border bg-background p-4 text-sm sm:grid-cols-3">
-                  <Summary k="Order total" v="£500" />
+                  <Summary k="Order total" v="£300" />
                   <Summary k="Coin" v={`${coin.symbol} · ${network}`} />
                   <Summary k="Key goes to" v={`${channel === "email" ? "Email" : "WhatsApp"}: ${target}`} />
                 </div>
@@ -250,7 +250,7 @@ function Checkout() {
                       </p>
                     </div>
                     <a
-                      href={`${TELEGRAM_SUPPORT_URL}?text=${encodeURIComponent(`FluxBot payment review request\nOrder: FluxBot license · £500\nPayment method: ${coin.symbol} · ${network}\nReceiving address: ${coin.address}\nTransaction ID: ${normalizedTransactionId}\nDelivery: ${channel === "email" ? "Email" : "WhatsApp"} · ${target}`)}`}
+                      href={`${TELEGRAM_SUPPORT_URL}?text=${encodeURIComponent(`FluxBot payment review request\nOrder: FluxBot license · £300\nPayment method: ${coin.symbol} · ${network}\nReceiving address: ${coin.address}\nTransaction ID: ${normalizedTransactionId}\nDelivery: ${channel === "email" ? "Email" : "WhatsApp"} · ${target}`)}`}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 font-semibold text-primary-foreground hover:brightness-110"
