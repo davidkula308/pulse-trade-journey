@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, Info, Pause, Play, Power, RotateCcw } from "lucide-react";
+import { Download, Pause, Play, Power, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -130,15 +130,6 @@ function SimulatorPage() {
 
   return (
     <PageShell>
-      <div className="border-b border-warn/40 bg-warn/10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-warn px-2 py-0.5 font-mono text-xs font-bold uppercase text-warn-foreground">
-              <Info className="h-3.5 w-3.5" />
-          </span>
-          <span className="text-foreground">Virtual balance and generated prices. This page does not connect to a broker or place live orders.</span>
-        </div>
-      </div>
-
       <div className="relative mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         {/* Controls */}
         <div className="flex flex-col gap-4 rounded-2xl border border-border bg-raised p-4 sm:flex-row sm:items-center">

@@ -209,9 +209,6 @@ function Checkout() {
                   <Summary k="Coin" v={`${coin.symbol} · ${network}`} />
                   <Summary k="Key goes to" v={`${channel === "email" ? "Email" : "WhatsApp"}: ${target}`} />
                 </div>
-                <p className="mt-4 rounded-lg border border-warn/40 bg-warn/10 p-3 text-xs text-muted-foreground">
-                  This demo does not process or verify payments or automatically issue a key. Confirm payment details with support before sending funds; crypto transfers cannot be reversed.
-                </p>
                 {!showAddress ? (
                   <PrimaryButton onClick={() => setShowAddress(true)}>
                     <QrCode className="h-4 w-4" /> Generate Address
