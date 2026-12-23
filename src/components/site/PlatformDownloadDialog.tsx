@@ -391,11 +391,6 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
               />
             </div>
 
-            <div className="rounded-lg border border-warn/40 bg-warn/10 p-3 text-xs text-muted-foreground">
-              Demo only: this site has no broker connection or authentication service. Do not enter
-              real account details or access codes here. Nothing is transmitted or stored.
-            </div>
-
             <button
               type="submit"
               className="h-11 w-full rounded-lg bg-primary font-semibold text-primary-foreground hover:brightness-110"
