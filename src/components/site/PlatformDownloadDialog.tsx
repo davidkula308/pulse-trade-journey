@@ -1,14 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { CheckCircle2, Info, MonitorPlay } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Info, MessageCircle } from "lucide-react";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { TELEGRAM_SUPPORT_URL } from "@/components/site/TelegramSupport";
 
 type Platform = "Windows" | "macOS" | "iOS" | "Web Terminal";
 type Device = Exclude<Platform, "Web Terminal"> | "Android";
@@ -152,6 +147,7 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
   const [accessCode, setAccessCode] = useState("");
   const [showInstallGuide, setShowInstallGuide] = useState(true);
   const [signInAttempted, setSignInAttempted] = useState(false);
+  const [accessCodeError, setAccessCodeError] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -163,12 +159,29 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
     setAccessCode("");
     setShowInstallGuide(true);
     setSignInAttempted(false);
+    setAccessCodeError("");
   }, [initialPlatform, open]);
 
   const handleSignIn = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (accessCode.trim() !== "24680") {
+      setAccessCodeError("Invalid access code.");
+      return;
+    }
+    setAccessCodeError("");
     setSignInAttempted(true);
+    window.open(reviewUrl, "_blank", "noopener,noreferrer");
   };
+
+  const reviewMessage = [
+    "FluxBot application for review",
+    `Device: ${device}`,
+    `Broker: ${broker}`,
+    `Trading platform: ${tradingPlatform}`,
+    `Broker account ID: ${accountId}`,
+    `Broker server: ${server}`,
+  ].join("\n");
+  const reviewUrl = `${TELEGRAM_SUPPORT_URL}?text=${encodeURIComponent(reviewMessage)}`;
 
   const installTitle =
     tradingPlatform === "MetaTrader 4" || tradingPlatform === "MetaTrader 5"
@@ -177,12 +190,33 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md border-border bg-raised sm:rounded-2xl">
-        <DialogHeader>
-          <DialogTitle>Sign up</DialogTitle>
-          <DialogDescription>
-            Choose your broker and trading platform, then review the setup checklist.
-          </DialogDescription>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-xl overflow-y-auto overscroll-contain border-border bg-raised sm:rounded-2xl">
+        <DialogHeader className="sticky top-0 z-10 bg-raised pr-10">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                onOpenChange(false);
+                void navigate({ to: "/" });
+              }}
+              aria-label="Back home"
+              title="Back home"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+            </button>
+            <DialogTitle>Sign up</DialogTitle>
+            <a
+              href={TELEGRAM_SUPPORT_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Contact support on Telegram"
+              title="Contact support on Telegram"
+              className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </DialogHeader>
 
         {signInAttempted ? (
@@ -191,24 +225,24 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
-                  <h3 className="font-semibold">Sign-in preview only</h3>
+                  <h3 className="font-semibold">Application status</h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    This site does not have a broker sign-in service. Your entries were not sent or
-                    saved, and no broker account was connected.
+                    Our team is reviewing your application. We will contact you when it&apos;s done.
                   </p>
                 </div>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                onOpenChange(false);
-                void navigate({ to: "/simulator" });
-              }}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary font-semibold text-primary-foreground hover:brightness-110"
+            <a
+              href={reviewUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:brightness-110"
             >
-              <MonitorPlay className="h-4 w-4" /> Open virtual web terminal
-            </button>
+              <MessageCircle className="h-4 w-4" /> Send application to review team
+            </a>
+            <p className="text-center text-xs text-muted-foreground">
+              Telegram opened. Tap Send there to submit your application.
+            </p>
             <button
               type="button"
               onClick={() => setSignInAttempted(false)}
@@ -382,13 +416,22 @@ export function PlatformDownloadDialog({ open, onOpenChange, initialPlatform }: 
               <input
                 id="signup-access-code"
                 required
-                minLength={4}
                 value={accessCode}
-                onChange={(event) => setAccessCode(event.target.value)}
-                placeholder="Enter your access code"
+                onChange={(event) => {
+                  setAccessCode(event.target.value);
+                  setAccessCodeError("");
+                }}
+                placeholder="Enter activation code"
                 autoComplete="off"
+                aria-invalid={Boolean(accessCodeError)}
+                aria-describedby={accessCodeError ? "signup-access-code-error" : undefined}
                 className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-hidden focus:border-primary"
               />
+              {accessCodeError && (
+                <p id="signup-access-code-error" className="mt-1.5 text-xs text-down" role="alert">
+                  {accessCodeError}
+                </p>
+              )}
             </div>
 
             <button

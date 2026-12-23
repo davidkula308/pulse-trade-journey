@@ -289,8 +289,14 @@ function DownloadCard({ icon: Icon, title, lines, action, onClick, href }: { ico
         ))}
       </div>
       {href ? (
-        <a href={href} download className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition hover:brightness-110">
-          <Download className="h-4 w-4" /> {action}
+        <a
+          href={href}
+          download
+          aria-label={action}
+          title={action}
+          className="mt-4 ml-auto inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary transition hover:bg-accent"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
         </a>
       ) : (
         <button
